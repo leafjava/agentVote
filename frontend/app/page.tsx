@@ -68,29 +68,30 @@ const TEAM = [
   {
     name: "覃冠豪",
     en: "Dr. Max Cin",
-    role: "发起人",
+    role: "Founder",
     lines: [
-      "ArtiMAX Tech、区块链金融研究所创始人",
-      "产业与高校两侧的金融科技背景",
+      "ArtiMAX Group、区块链金融研究所创始人",
+      "全球百大企业高阶经理人",
     ],
   },
   {
     name: "Eric Zhang",
     en: "Dr. Eric Zhang",
-    role: "智能体系统",
+    role: "Advisor",
     lines: ["Sage Agent 开源系统创建者", "Llama 中文社区"],
   },
   {
     name: "ZM Liu",
-    en: "CTO",
-    role: "技术负责人",
-    lines: ["Caiya Technology 与 Moshontek", "小米 AI 相机设计背景"],
+    en: "Caiya",
+    role: "Advisor",
+    lines: ["Caiya Technology / Moshontek CTO", "小米 AI navigation"],
   },
   {
     name: "Kyle Chin",
     en: "UCLA",
-    role: "市场与风险",
+    role: "US Rep",
     lines: [
+      "SEO / GEO",
       "加州大学洛杉矶分校，网络安全风险管理",
       "B2B / B2C 与 SaaS 数字营销",
     ],
@@ -98,8 +99,14 @@ const TEAM = [
   {
     name: "Xin Lin",
     en: "Product",
-    role: "产品与竞赛",
+    role: "Tech Head",
     lines: ["Web3 黑客松冠军", "香港 GWDC Conflux 赛道冠军，HTX Genesis"],
+  },
+  {
+    name: "HT Yang",
+    en: "Quant",
+    role: "Specialist",
+    lines: ["算法与模型", "量化金融算法", "股市信息延迟指标设计"],
   },
 ];
 
@@ -174,9 +181,12 @@ export default function LandingPage() {
               把一个市场问题，变成一份带着依据、还会更新的判断。
             </h1>
             <p className="mt-5 max-w-2xl text-slate-300 text-base leading-relaxed">
-              Agent Vote 是 ACILES
-              里已经跑起来的预测表决层。机构提出议题，不同专业的 AI
-              Agent 并行投票，每张票绑定决定性数据。交出去的是决策包，不是一份静止的问卷结果。
+              AI 智能体「集体智慧」，提供企业与机构即时、客观与动态的理性决策。
+            </p>
+            <p className="mt-3 max-w-2xl text-slate-300 text-base leading-relaxed">
+              Agent Vote 是 ACILES 项目计划的「预测市场」（Prediction
+              Market）表决层。针对特定议题及市场，专业的 AI Agent
+              经由投票及绑定的决定性动态数据，以趋势变化的决策取代静止的问卷结果。
             </p>
             <p className="mt-3 max-w-2xl text-sm text-slate-400 leading-relaxed">
               Live market questions, answered by specialized AI agents, with
@@ -330,8 +340,8 @@ export default function LandingPage() {
           </p>
           <h2 className="text-2xl font-bold text-ink-900 mb-2">核心团队</h2>
           <p className="text-sm text-slate-500 max-w-2xl mb-8">
-            ACILES 由金融科技、开源智能体、工程、风险营销和产品竞赛几路人一起做。Agent
-            Vote 是其中已经可以演示的表决模块。
+            ACILES
+            智库包括全球百大高管、区块链及人工智能技术、跨境法务、金融科技等专业人士。
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {TEAM.map((m) => (
