@@ -200,7 +200,7 @@ const TEAM = [
 
 export default function LandingPage() {
   const router = useRouter();
-  const { lang } = useLang();
+  const { lang, localizePath } = useLang();
   const isEn = lang === "en";
 
   const [backendUp, setBackendUp] = useState(false);
@@ -261,7 +261,7 @@ export default function LandingPage() {
           : `已生成智能体「${res.name}」，正在进入预测市场…`,
         ok: true,
       });
-      setTimeout(() => router.push("/demo"), 600);
+      setTimeout(() => router.push(localizePath("/demo")), 600);
     } catch (e) {
       setActionMsg({
         text: backendUp
@@ -326,21 +326,21 @@ export default function LandingPage() {
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
-                href="/demo"
+                href={localizePath("/demo")}
                 className="bg-white text-ink-900 hover:bg-slate-100 rounded-xl px-5 py-2.5 text-sm font-semibold transition inline-flex items-center gap-2"
               >
                 <i className="fa fa-comments" />
                 {isEn ? "Enter Prediction Market" : "进入预测市场"}
               </Link>
               <Link
-                href="/sandbox"
+                href={localizePath("/sandbox")}
                 className="bg-brand-600 hover:bg-brand-700 text-white rounded-xl px-5 py-2.5 text-sm font-semibold transition inline-flex items-center gap-2"
               >
                 <i className="fa fa-cubes" />
                 {isEn ? "Launch ABM SandBox" : "体验 ABM 群体模拟"}
               </Link>
               <Link
-                href="/solutions"
+                href={localizePath("/solutions")}
                 className="border border-white/20 hover:border-white/40 text-white rounded-xl px-5 py-2.5 text-sm transition"
               >
                 {isEn ? "Vertical Applications" : "全部垂类应用"}
@@ -418,13 +418,13 @@ export default function LandingPage() {
                 </p>
                 <div className="flex gap-2 shrink-0">
                   <Link
-                    href="/sandbox"
+                    href={localizePath("/sandbox")}
                     className="bg-brand-600 hover:bg-brand-700 text-white px-3.5 py-1.5 rounded-lg font-medium"
                   >
                     {isEn ? "Open SandBox" : "体验模拟沙盒"}
                   </Link>
                   <Link
-                    href="/demo"
+                    href={localizePath("/demo")}
                     className="bg-slate-100 hover:bg-slate-200 text-ink-900 px-3.5 py-1.5 rounded-lg font-medium"
                   >
                     {isEn ? "Prediction Market" : "进入预测市场"}
@@ -553,7 +553,7 @@ export default function LandingPage() {
             {CORE_MODULES.map((svc) => (
               <Link
                 key={svc.href}
-                href={svc.href}
+                href={localizePath(svc.href)}
                 className="group bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-brand-600 hover:shadow-md transition"
               >
                 <div>
@@ -601,7 +601,7 @@ export default function LandingPage() {
               </h2>
             </div>
             <Link
-              href="/solutions"
+              href={localizePath("/solutions")}
               className="text-xs font-medium text-brand-700 hover:underline"
             >
               {isEn ? "View Directory →" : "查看垂类总览 →"}
@@ -612,7 +612,7 @@ export default function LandingPage() {
             {VERTICAL_APPS.map((svc) => (
               <Link
                 key={svc.href}
-                href={svc.href}
+                href={localizePath(svc.href)}
                 className="group bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-brand-600 hover:shadow-md transition"
               >
                 <div>

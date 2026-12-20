@@ -37,7 +37,7 @@ const CATEGORY_OPTIONS: { value: QuestionCategory; label: string }[] = [
 ];
 
 export default function DemoPage() {
-  const { lang } = useLang();
+  const { lang, localizePath } = useLang();
   const isEn = lang === "en";
   const [me, setMeState] = useState<Me | null>(null);
   const [agents, setAgents] = useState<Agent[]>([]);
@@ -808,7 +808,7 @@ export default function DemoPage() {
                       {q.options.map((o) => progressBar(q, o))}
                     </div>
                     <Link
-                      href={`/question/${q.id}`}
+                      href={localizePath(`/question/${q.id}`)}
                       className="inline-flex items-center gap-1 text-sm text-brand-600 hover:text-brand-700 font-medium"
                     >
                       查看决策包与依据{" "}

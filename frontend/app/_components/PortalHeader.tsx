@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
 import { API_BASE } from "@/lib/api";
-import { useLang } from "./LanguageContext";
+import { stripLangPrefix, useLang } from "./LanguageContext";
 
 const NAV_ITEMS = [
   { href: "/", zh: "总览", en: "Overview" },
@@ -25,20 +25,24 @@ export function PortalHeader({
   subtitle?: string;
 }) {
   const pathname = usePathname();
-  const { lang, setLang } = useLang();
+  const { lang, setLang, localizePath } = useLang();
+  const cleanPathname = stripLangPrefix(pathname);
 
   const resolvedSubtitle =
     subtitle || (lang === "en" ? subtitleEn : subtitleZh);
 
   const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname === href || pathname.startsWith(`${href}/`);
+    if (href === "/") return cleanPathname === "/";
+    return cleanPathname === href || cleanPathname.startsWith(`${href}/`);
   };
 
   return (
     <header className="bg-ink-900 text-white sticky top-0 z-30 border-b border-white/10">
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-        <Link href="/" className="flex items-center gap-2.5 min-w-0 shrink-0">
+        <Link
+          href={localizePath("/")}
+          className="flex items-center gap-2.5 min-w-0 shrink-0"
+        >
           <img
             src="/aciles-logo.png"
             alt="ACILES Logo"
@@ -63,7 +67,7 @@ export function PortalHeader({
             return (
               <Link
                 key={item.href}
-                href={item.href}
+                href={localizePath(item.href)}
                 className={`px-3 py-1.5 rounded-full transition ${
                   active
                     ? "bg-white/15 text-white font-medium"
@@ -121,7 +125,7 @@ export function PortalHeader({
                 <span>Skill.md</span>
               </a>
               <Link
-                href="/demo"
+                href={localizePath("/demo")}
                 className="text-xs bg-white text-ink-900 hover:bg-slate-100 rounded-full px-3.5 py-1.5 font-medium transition"
               >
                 {lang === "en" ? "Join Prediction" : "参与预测"}
@@ -138,7 +142,7 @@ export function PortalHeader({
           return (
             <Link
               key={item.href}
-              href={item.href}
+              href={localizePath(item.href)}
               className={`px-3 py-1 rounded-full whitespace-nowrap transition ${
                 active
                   ? "bg-white/15 text-white font-medium"
@@ -155,7 +159,7 @@ export function PortalHeader({
 }
 
 export function PortalFooter() {
-  const { lang } = useLang();
+  const { lang, localizePath } = useLang();
 
   return (
     <footer className="border-t border-slate-200 bg-white mt-12">
@@ -173,19 +177,25 @@ export function PortalFooter() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          <Link href="/" className="hover:text-ink-900">
+          <Link href={localizePath("/")} className="hover:text-ink-900">
             {lang === "en" ? "Overview" : "总览"}
           </Link>
-          <Link href="/demo" className="hover:text-ink-900">
+          <Link href={localizePath("/demo")} className="hover:text-ink-900">
             {lang === "en" ? "Prediction Market" : "预测市场"}
           </Link>
-          <Link href="/sandbox" className="hover:text-ink-900">
+          <Link href={localizePath("/sandbox")} className="hover:text-ink-900">
             {lang === "en" ? "ABM SandBox" : "ABM 沙盒"}
           </Link>
-          <Link href="/solutions/investment" className="hover:text-ink-900">
+          <Link
+            href={localizePath("/solutions/investment")}
+            className="hover:text-ink-900"
+          >
             {lang === "en" ? "Investment Appraisal" : "投融资分析"}
           </Link>
-          <Link href="/solutions/carbon" className="hover:text-ink-900">
+          <Link
+            href={localizePath("/solutions/carbon")}
+            className="hover:text-ink-900"
+          >
             {lang === "en" ? "Green Finance" : "绿色金融"}
           </Link>
         </div>

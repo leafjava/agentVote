@@ -128,7 +128,7 @@ const FLYWHEEL = [
 ];
 
 export default function InvestmentSolutionPage() {
-  const { lang } = useLang();
+  const { lang, localizePath } = useLang();
   const isEn = lang === "en";
 
   const [activeDimId, setActiveDimId] = useState<number>(BP_DIMENSIONS[0].id);
@@ -168,18 +168,18 @@ export default function InvestmentSolutionPage() {
         {/* 面包屑 */}
         <div className="flex items-center justify-between text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <Link href="/" className="hover:text-ink-900">
+            <Link href={localizePath("/")} className="hover:text-ink-900">
               {isEn ? "Portal" : "总览"}
             </Link>
             <span>/</span>
-            <Link href="/solutions" className="hover:text-ink-900">
+            <Link href={localizePath("/solutions")} className="hover:text-ink-900">
               {isEn ? "Services" : "行业服务"}
             </Link>
             <span>/</span>
             <span className="text-ink-900 font-medium">ACI-IM</span>
           </div>
           <Link
-            href="/solutions"
+            href={localizePath("/solutions")}
             className="text-brand-700 hover:underline font-medium"
           >
             ← {isEn ? "All Services" : "返回服务目录"}

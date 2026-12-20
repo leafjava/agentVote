@@ -5,6 +5,14 @@ const nextConfig = {
   reactStrictMode: true,
   async rewrites() {
     return [
+      { source: "/zh", destination: "/" },
+      { source: "/en", destination: "/" },
+      { source: "/ZH", destination: "/" },
+      { source: "/EN", destination: "/" },
+      { source: "/zh/:path*", destination: "/:path*" },
+      { source: "/en/:path*", destination: "/:path*" },
+      { source: "/ZH/:path*", destination: "/:path*" },
+      { source: "/EN/:path*", destination: "/:path*" },
       { source: "/api/:path*", destination: `${backend}/api/:path*` },
       { source: "/healthz", destination: `${backend}/healthz` },
       { source: "/skill.md", destination: `${backend}/skill.md` },

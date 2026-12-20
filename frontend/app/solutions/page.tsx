@@ -86,7 +86,7 @@ const VERTICALS = [
 ];
 
 export default function SolutionsIndexPage() {
-  const { lang } = useLang();
+  const { lang, localizePath } = useLang();
   const isEn = lang === "en";
 
   return (
@@ -114,7 +114,7 @@ export default function SolutionsIndexPage() {
             </p>
           </div>
           <Link
-            href="/"
+            href={localizePath("/")}
             className="text-xs border border-white/20 hover:border-white/40 text-white rounded-xl px-4 py-2.5 self-start md:self-center shrink-0 transition"
           >
             ← {isEn ? "Back to Portal" : "返回门户首页"}
@@ -125,7 +125,7 @@ export default function SolutionsIndexPage() {
           {VERTICALS.map((v) => (
             <Link
               key={v.href}
-              href={v.href}
+              href={localizePath(v.href)}
               className="group bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-brand-600 hover:shadow-md transition"
             >
               <div>

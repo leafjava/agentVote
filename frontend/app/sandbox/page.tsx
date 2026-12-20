@@ -518,7 +518,7 @@ const STANCE_META: Record<
 };
 
 export default function SandboxPage() {
-  const { lang } = useLang();
+  const { lang, localizePath } = useLang();
   const isEn = lang === "en";
 
   const [scenarioId, setScenarioId] = useState<string>(SCENARIOS[0].id);
@@ -914,7 +914,7 @@ export default function SandboxPage() {
                   : "可以将当前商业假设发到「讨论与表决台」，触发多 LLM Agent 带证据投票并沉淀 SHA-256 审计决策包。"}
               </p>
               <Link
-                href="/demo"
+                href={localizePath("/demo")}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 hover:underline"
               >
                 <span>

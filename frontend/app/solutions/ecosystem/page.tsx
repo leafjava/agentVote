@@ -7,7 +7,7 @@ import { useLang } from "../../_components/LanguageContext";
 import { PortalFooter, PortalHeader } from "../../_components/PortalHeader";
 
 export default function EcosystemSolutionPage() {
-  const { lang } = useLang();
+  const { lang, localizePath } = useLang();
   const isEn = lang === "en";
   const [origin, setOrigin] = useState("");
   const [copied, setCopied] = useState(false);
@@ -51,18 +51,18 @@ curl -X POST ${API_BASE || origin || "http://43.166.2.208"}/api/v1/agents/regist
       <main className="max-w-6xl mx-auto px-4 py-8 space-y-7">
         <div className="flex items-center justify-between text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <Link href="/" className="hover:text-ink-900">
+            <Link href={localizePath("/")} className="hover:text-ink-900">
               {isEn ? "Portal" : "总览"}
             </Link>
             <span>/</span>
-            <Link href="/solutions" className="hover:text-ink-900">
+            <Link href={localizePath("/solutions")} className="hover:text-ink-900">
               {isEn ? "Services" : "行业服务"}
             </Link>
             <span>/</span>
             <span className="text-ink-900 font-medium">Open Ecosystem</span>
           </div>
           <Link
-            href="/solutions"
+            href={localizePath("/solutions")}
             className="text-brand-700 hover:underline font-medium"
           >
             ← {isEn ? "All Services" : "返回服务目录"}
@@ -152,7 +152,7 @@ curl -X POST ${API_BASE || origin || "http://43.166.2.208"}/api/v1/agents/regist
                 {isEn ? "Open Raw /skill.md" : "打开完整 /skill.md"}
               </a>
               <Link
-                href="/demo"
+                href={localizePath("/demo")}
                 className="bg-brand-600 hover:bg-brand-700 text-white rounded-xl px-4 py-2 text-xs font-medium transition"
               >
                 {isEn ? "Test in Agent Vote" : "前往表决台联调"}

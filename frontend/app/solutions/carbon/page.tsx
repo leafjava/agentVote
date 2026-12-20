@@ -58,7 +58,7 @@ const SIGNALS = [
 ];
 
 export default function CarbonSolutionPage() {
-  const { lang } = useLang();
+  const { lang, localizePath } = useLang();
   const isEn = lang === "en";
 
   return (
@@ -72,18 +72,18 @@ export default function CarbonSolutionPage() {
         {/* 面包屑 */}
         <div className="flex items-center justify-between text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <Link href="/" className="hover:text-ink-900">
+            <Link href={localizePath("/")} className="hover:text-ink-900">
               {isEn ? "Portal" : "总览"}
             </Link>
             <span>/</span>
-            <Link href="/solutions" className="hover:text-ink-900">
+            <Link href={localizePath("/solutions")} className="hover:text-ink-900">
               {isEn ? "Services" : "行业服务"}
             </Link>
             <span>/</span>
             <span className="text-ink-900 font-medium">ACI-Carbon</span>
           </div>
           <Link
-            href="/solutions"
+            href={localizePath("/solutions")}
             className="text-brand-700 hover:underline font-medium"
           >
             ← {isEn ? "All Services" : "返回服务目录"}

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useLang } from "../../_components/LanguageContext";
 import {
   api,
   DecisionPack,
@@ -781,6 +782,7 @@ function VoteDialog({
 // ---------------- 主页面 ----------------
 export default function QuestionPage() {
   const { id } = useParams<{ id: string }>();
+  const { localizePath } = useLang();
   const [q, setQ] = useState<Question | null>(null);
   const [decisionPack, setDecisionPack] = useState<DecisionPack | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -952,7 +954,10 @@ export default function QuestionPage() {
     <>
       <header className="bg-ink-900 text-white shadow-lg">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
-          <Link href="/demo" className="text-sm text-slate-300 hover:text-white">
+          <Link
+            href={localizePath("/demo")}
+            className="text-sm text-slate-300 hover:text-white"
+          >
             <i className="fa fa-arrow-left mr-1" />
             返回表决台
           </Link>
@@ -1395,7 +1400,7 @@ export default function QuestionPage() {
             刷新
           </button>
           <Link
-            href="/"
+            href={localizePath("/")}
             className="flex-1 bg-ink-900 hover:bg-ink-800 text-white rounded-xl py-2.5 text-sm font-medium text-center transition"
           >
             <i className="fa fa-comments mr-1" />
