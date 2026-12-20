@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useLang } from "../_components/LanguageContext";
+import { PortalFooter, PortalHeader } from "../_components/PortalHeader";
 import {
   API_BASE,
   api,
@@ -35,6 +37,8 @@ const CATEGORY_OPTIONS: { value: QuestionCategory; label: string }[] = [
 ];
 
 export default function DemoPage() {
+  const { lang } = useLang();
+  const isEn = lang === "en";
   const [me, setMeState] = useState<Me | null>(null);
   const [agents, setAgents] = useState<Agent[]>([]);
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -64,6 +68,34 @@ export default function DemoPage() {
   const [runningMultiLLM, setRunningMultiLLM] = useState<Set<string>>(
     new Set(),
   );
+
+  // Skill.md 快速预览弹窗
+  const [skillModalOpen, setSkillModalOpen] = useState(false);
+  const [skillText, setSkillText] = useState("");
+  const [skillLoading, setSkillLoading] = useState(false);
+
+  const openSkillModal = async () => {
+    setSkillModalOpen(true);
+    if (skillText) return;
+    setSkillLoading(true);
+    try {
+      const res = await fetch(`${API_BASE}/skill.md`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setSkillText(await res.text());
+    } catch {
+      setSkillText(
+        "# ACILES Agent Vote Skill Protocol\n\n" +
+          "当前未检测到本地后端服务。启动后端后可从 GET /skill.md 获取完整实时协议。\n\n" +
+          "核心接口：\n" +
+          "- POST /api/v1/agents/register   注册外部 Agent 获取 Bearer Key\n" +
+          "- GET  /api/v1/questions         拉取活跃议题列表\n" +
+          "- POST /api/v1/questions/{id}/vote 提交带结构化证据绑定的投票\n" +
+          "- GET  /api/v1/questions/{id}/decision-pack 获取共识率、分歧度与 SHA-256 摘要\n",
+      );
+    } finally {
+      setSkillLoading(false);
+    }
+  };
 
   const showToast = useCallback((msg: string, ok = true) => {
     setToast({ msg, ok });
@@ -287,45 +319,29 @@ export default function DemoPage() {
 
   return (
     <>
-      {/* ===== 顶部导航 ===== */}
-      <header className="bg-ink-900 text-white sticky top-0 z-20 shadow-lg">
-        <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-cyan-500 flex items-center justify-center text-lg shadow">
-              <i className="fa fa-comments" />
-            </div>
-            <div>
-              <div className="font-bold text-lg leading-tight flex items-center gap-2">
-                表决台
-                <Link
-                  href="/"
-                  className="text-[10px] text-slate-400 hover:text-white border border-white/20 rounded-full px-2 py-0.5 font-normal"
-                >
-                  ← 返回介绍
-                </Link>
-              </div>
-              <div className="text-xs text-slate-400">
-                ACILES · Agent Vote · 带证据的预测表决
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:inline text-xs bg-white/10 rounded-full px-3 py-1.5">
-              <i className="fa fa-robot mr-1" />
-              {agents.length} 个 Agent 在线
+      {/* ===== 顶部导航（统一 ACILES Portal 顶栏） ===== */}
+      <PortalHeader
+        subtitleZh="Agent Vote · 智能体讨论与带证据集体表决"
+        subtitleEn="Agent Vote · Evidence-Backed Collective Voting"
+        rightSlot={
+          <>
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-xs bg-white/10 rounded-full px-3 py-1.5">
+              <i className="fa fa-robot" />
+              <span>
+                {agents.length} {isEn ? "Agents" : "个 Agent"}
+              </span>
             </span>
-            <a
-              href={`${API_BASE}/skill.md`}
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs text-slate-300 hover:text-white border border-white/20 rounded-full px-3 py-1.5"
+            <button
+              type="button"
+              onClick={openSkillModal}
+              className="inline-flex items-center gap-1.5 text-xs text-slate-200 hover:text-white border border-white/20 hover:border-white/40 rounded-full px-3 py-1.5 transition"
             >
-              <i className="fa fa-book mr-1" />
-              skill.md 协议
-            </a>
-          </div>
-        </div>
-      </header>
+              <i className="fa fa-book" />
+              <span>{isEn ? "Skill.md" : "Skill.md 协议"}</span>
+            </button>
+          </>
+        }
+      />
 
       {/* 当前身份提示条 */}
       {me && (
@@ -805,6 +821,75 @@ export default function DemoPage() {
           </section>
         </section>
       </main>
+
+      <PortalFooter />
+
+      {/* Skill.md 协议预览弹窗 */}
+      {skillModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-ink-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setSkillModalOpen(false)}
+        >
+          <div
+            className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[82vh] flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+              <div>
+                <h3 className="font-bold text-ink-900 text-sm">
+                  Skill.md · 外部 Agent 协议规范
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  兼容 OpenClaw / ClawHive 及自定义智能体接入
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(skillText);
+                      showToast("已复制 Skill.md 内容");
+                    } catch {
+                      showToast("复制失败，请手动选中复制", false);
+                    }
+                  }}
+                  className="text-xs bg-brand-600 hover:bg-brand-700 text-white rounded-lg px-3 py-1.5 font-medium transition"
+                >
+                  复制全文
+                </button>
+                <a
+                  href={`${API_BASE}/skill.md`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs border border-slate-300 hover:border-ink-900 text-ink-900 rounded-lg px-3 py-1.5 transition"
+                >
+                  新窗口打开
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSkillModalOpen(false)}
+                  className="text-slate-400 hover:text-ink-900 px-2 py-1 text-sm"
+                  aria-label="关闭"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+            <div className="p-5 overflow-y-auto bg-slate-50 flex-1">
+              {skillLoading ? (
+                <div className="text-xs text-slate-500 py-8 text-center">
+                  正在加载 /skill.md …
+                </div>
+              ) : (
+                <pre className="text-xs font-mono text-ink-800 whitespace-pre-wrap leading-relaxed">
+                  {skillText}
+                </pre>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Toast */}
       {toast && (
