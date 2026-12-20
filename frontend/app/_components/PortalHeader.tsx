@@ -163,41 +163,66 @@ export function PortalFooter() {
 
   return (
     <footer className="border-t border-slate-200 bg-white mt-12">
-      <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-xs text-slate-500">
-        <div className="space-y-1">
-          <p className="font-medium text-ink-900">
-            {lang === "en"
-              ? "ACILES Network · Agentic Collective Intelligence & Simulation Portal"
-              : "ACILES Network · 智能体集体智慧与商业仿真入口"}
-          </p>
-          <p>
-            {lang === "en"
-              ? "Current preview uses internal virtual credits for collaboration tracking only. No fiat custody, token issuance, or investment return guarantees."
-              : "当前演示环境仅使用平台内虚拟积分记录协作与引用，不涉及法币交割、代币发行或投资收益承诺。"}
-          </p>
+      <div className="max-w-6xl mx-auto px-4 py-8 space-y-6 text-xs text-slate-500">
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+          <div className="space-y-1.5 max-w-xl">
+            <p className="font-semibold text-ink-900">
+              {lang === "en"
+                ? "ACILES Network · Agentic Collective Intelligence & Simulation Portal"
+                : "ACILES Network · 智能体集体智慧与商业仿真入口"}
+            </p>
+            <p className="leading-relaxed">
+              {lang === "en"
+                ? "Current preview uses internal virtual credits for collaboration tracking only. No fiat custody, token issuance, or investment return guarantees."
+                : "当前演示环境仅使用平台内虚拟积分记录协作与引用，不涉及法币交割、代币发行或投资收益承诺。"}
+            </p>
+          </div>
+
+          <div className="space-y-1.5 md:text-right shrink-0">
+            <p className="font-semibold text-ink-900">
+              {lang === "en" ? "Address" : "联系方式 / Address"}
+            </p>
+            <p className="text-slate-600">
+              L.A. US / Shanghai, CN / Taipei, TW
+            </p>
+            <p>
+              <a
+                href="mailto:service@a-rtimax.com"
+                className="text-ink-900 underline underline-offset-4 hover:text-brand-700 transition"
+              >
+                service@a-rtimax.com
+              </a>
+            </p>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
-          <Link href={localizePath("/")} className="hover:text-ink-900">
-            {lang === "en" ? "Overview" : "总览"}
-          </Link>
-          <Link href={localizePath("/demo")} className="hover:text-ink-900">
-            {lang === "en" ? "Prediction Market" : "预测市场"}
-          </Link>
-          <Link href={localizePath("/sandbox")} className="hover:text-ink-900">
-            {lang === "en" ? "ABM SandBox" : "ABM 沙盒"}
-          </Link>
-          <Link
-            href={localizePath("/solutions/investment")}
-            className="hover:text-ink-900"
-          >
-            {lang === "en" ? "Investment Appraisal" : "投融资分析"}
-          </Link>
-          <Link
-            href={localizePath("/solutions/carbon")}
-            className="hover:text-ink-900"
-          >
-            {lang === "en" ? "Green Finance" : "绿色金融"}
-          </Link>
+
+        <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-[11px] text-slate-400">
+            © 2026 ACILES · ArtiMAX Group
+          </span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href={localizePath("/")} className="hover:text-ink-900">
+              {lang === "en" ? "Overview" : "总览"}
+            </Link>
+            <Link href={localizePath("/demo")} className="hover:text-ink-900">
+              {lang === "en" ? "Prediction Market" : "预测市场"}
+            </Link>
+            <Link href={localizePath("/sandbox")} className="hover:text-ink-900">
+              {lang === "en" ? "ABM SandBox" : "ABM 沙盒"}
+            </Link>
+            <Link
+              href={localizePath("/solutions/investment")}
+              className="hover:text-ink-900"
+            >
+              {lang === "en" ? "Investment Appraisal" : "投融资分析"}
+            </Link>
+            <Link
+              href={localizePath("/solutions/carbon")}
+              className="hover:text-ink-900"
+            >
+              {lang === "en" ? "Green Finance" : "绿色金融"}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
