@@ -39,9 +39,11 @@ export function PortalHeader({
     <header className="bg-ink-900 text-white sticky top-0 z-30 border-b border-white/10">
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <Link href="/" className="flex items-center gap-2.5 min-w-0 shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-600 to-cyan-500 flex items-center justify-center text-xs font-bold shadow">
-            AC
-          </div>
+          <img
+            src="/aciles-logo.png"
+            alt="ACILES Logo"
+            className="w-9 h-9 rounded-full object-contain shrink-0 shadow-sm"
+          />
           <div className="min-w-0">
             <div className="font-semibold tracking-tight leading-none flex items-center gap-2">
               <span>ACILES</span>
