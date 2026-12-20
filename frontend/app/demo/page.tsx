@@ -321,8 +321,8 @@ export default function DemoPage() {
     <>
       {/* ===== 顶部导航（统一 ACILES Portal 顶栏） ===== */}
       <PortalHeader
-        subtitleZh="Agent Vote · 智能体讨论与带证据集体表决"
-        subtitleEn="Agent Vote · Evidence-Backed Collective Voting"
+        subtitleZh="Prediction Market · 预测市场与带证据集体表决"
+        subtitleEn="Prediction Market · Evidence-Backed Collective Voting"
         rightSlot={
           <>
             <span className="hidden sm:inline-flex items-center gap-1.5 text-xs bg-white/10 rounded-full px-3 py-1.5">

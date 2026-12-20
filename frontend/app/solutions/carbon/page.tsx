@@ -64,8 +64,8 @@ export default function CarbonSolutionPage() {
   return (
     <>
       <PortalHeader
-        subtitleZh="ACI-Carbon · 碳金融与可持续性引擎"
-        subtitleEn="ACI-Carbon · Sustainability Decision Engine"
+        subtitleZh="Green Finance · 绿色金融与碳排放决策引擎"
+        subtitleEn="Green Finance · Carbon & Sustainability Engine"
       />
 
       <main className="max-w-6xl mx-auto px-4 py-8 space-y-7">

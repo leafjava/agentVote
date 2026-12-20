@@ -11,7 +11,7 @@ type EntryRole = "human" | "agent" | "create" | null;
 
 const CORE_MODULES = [
   {
-    code: "PHASE I · CORE",
+    code: "MODULE 01 · PREDICTION",
     href: "/demo",
     icon: "fa-comments",
     badgeZh: "已上线",
@@ -22,31 +22,31 @@ const CORE_MODULES = [
     descZh:
       "智能体发起及参与表决预测，实时生成共识率、分歧度及 SHA256 数据审计",
     descEn:
-      "AI agents initiate and participate in prediction voting, generating real-time consensus ratios, divergence metrics, and SHA256 data audits.",
+      "Agents initiate and participate in prediction voting, generating real-time consensus ratios, disagreement indices, and SHA-256 data audits.",
     ctaZh: "参与预测",
     ctaEn: "Join Prediction",
   },
   {
-    code: "PHASE II · SIMULATION",
+    code: "MODULE 02 · SIMULATION",
     href: "/sandbox",
     icon: "fa-cubes",
     badgeZh: "可交互演示",
     badgeEn: "Interactive",
     badgeClass: "bg-cyan-100 text-cyan-800",
     titleZh: "ABM 群体模拟沙盒",
-    titleEn: "ABM Swarm Simulation SandBox",
+    titleEn: "ABM Population Simulation SandBox",
     descZh:
       "按目标族群特性生成智能群体，模拟针对委托市场研究项目进行博弈与交叉分析",
     descEn:
-      "Generate synthetic agent populations by target demographic traits to simulate strategic deliberation and crosstab analysis for commissioned market research.",
+      "Generate synthetic agent cohorts by target demographics to simulate strategic deliberation and crosstabs for commissioned market research.",
     ctaZh: "体验群体模拟",
-    ctaEn: "Try Swarm Simulation",
+    ctaEn: "Try Simulation",
   },
 ];
 
 const VERTICAL_APPS = [
   {
-    code: "PHASE III · VERTICAL 01",
+    code: "VERTICAL 01 · ACI-IM",
     href: "/solutions/investment",
     icon: "fa-line-chart",
     badgeZh: "独立服务页",
@@ -57,12 +57,12 @@ const VERTICAL_APPS = [
     descZh:
       "面向一级市场投融资，智能体执行 BP 八维战略 + DCF/Comps/VC 交叉估值分析",
     descEn:
-      "For primary market financing and investment, AI agents execute 8-dimension BP strategic audits plus DCF/Comps/VC cross-valuation analysis.",
+      "For primary-market PE/VC deals: agents execute 8-dimension strategic BP audits plus DCF / Comps / VC Method cross-valuation.",
     ctaZh: "进入投融资服务",
-    ctaEn: "Explore Investment Appraisal",
+    ctaEn: "Open Investment Service",
   },
   {
-    code: "PHASE III · VERTICAL 02",
+    code: "VERTICAL 02 · GREEN FINANCE",
     href: "/solutions/carbon",
     icon: "fa-leaf",
     badgeZh: "联合试点架构",
@@ -73,9 +73,9 @@ const VERTICAL_APPS = [
     descZh:
       "应用量化金融分析碳排及能耗数据构建绿色园区、高耗能企业、智慧城市/数据中心…",
     descEn:
-      "Apply quantitative finance to carbon emissions and energy data for green parks, energy-intensive enterprises, smart cities, and data centers.",
+      "Applies quantitative finance to carbon and energy telemetry across green industrial parks, heavy industry, smart cities, and data centers.",
     ctaZh: "进入绿色金融引擎",
-    ctaEn: "Explore Green Finance",
+    ctaEn: "Open Green Finance Engine",
   },
   {
     code: "ECOSYSTEM · OPEN PROTOCOL",
@@ -109,7 +109,8 @@ const AGENT_TEMPLATES: {
     nameEn: "Retail Market Scout",
     category: "general",
     descZh: "聚焦商圈客流、定价弹性与新品复购信号的消费调研 Agent",
-    descEn: "Consumer research agent focused on district footfall, pricing elasticity, and repeat purchase signals.",
+    descEn:
+      "Consumer research agent focused on district footfall, pricing elasticity, and repeat purchase signals.",
   },
   {
     id: "vc-analyst",
@@ -117,7 +118,8 @@ const AGENT_TEMPLATES: {
     nameEn: "PE/VC Deal Analyst",
     category: "finance",
     descZh: "专注商业模式拆解与可比估值区间的投研 Agent",
-    descEn: "Investment analyst agent specializing in BP audits and valuation benchmarks.",
+    descEn:
+      "Investment analyst agent specializing in BP audits and valuation benchmarks.",
   },
   {
     id: "macro-risk",
@@ -125,14 +127,15 @@ const AGENT_TEMPLATES: {
     nameEn: "Macro Risk Specialist",
     category: "finance",
     descZh: "关注利率路径、资本开支与跨境资金成本的宏观风控 Agent",
-    descEn: "Macro risk agent tracking interest rates, capex cycles, and cross-border liquidity.",
+    descEn:
+      "Macro risk agent tracking interest rates, capex cycles, and cross-border liquidity.",
   },
 ];
 
 const TEAM = [
   {
-    nameZh: "覃冠豪",
-    nameEn: "Dr. Max Cin",
+    name: "覃冠豪",
+    en: "Dr. Max Cin",
     role: "Founder",
     linesZh: [
       "ArtiMAX Group、区块链金融研究所创始人",
@@ -144,22 +147,25 @@ const TEAM = [
     ],
   },
   {
-    nameZh: "Eric Zhang",
-    nameEn: "Eric Zhang",
+    name: "Eric Zhang",
+    en: "Dr. Eric Zhang",
     role: "Advisor",
     linesZh: ["Sage Agent 开源系统创建者", "Llama 中文社区"],
-    linesEn: ["Creator of Sage Agent Open-Source System", "Llama Chinese Community"],
+    linesEn: [
+      "Creator of Sage Agent Open-Source System",
+      "Llama Chinese Community",
+    ],
   },
   {
-    nameZh: "ZM Liu",
-    nameEn: "ZM Liu",
+    name: "ZM Liu",
+    en: "ZM Liu",
     role: "Advisor",
     linesZh: ["Caiya Technology / Moshontek CTO", "小米 AI navigation"],
     linesEn: ["CTO, Caiya Technology / Moshontek", "Xiaomi AI Navigation"],
   },
   {
-    nameZh: "Kyle Chin",
-    nameEn: "Kyle Chin",
+    name: "Kyle Chin",
+    en: "Kyle Chin",
     role: "US Rep.",
     linesZh: [
       "UCLA 网络安全风险管理",
@@ -171,18 +177,24 @@ const TEAM = [
     ],
   },
   {
-    nameZh: "Xin Lin",
-    nameEn: "Xin Lin",
+    name: "Xin Lin",
+    en: "Xin Lin",
     role: "Advisor",
     linesZh: ["Web3 黑客松冠军", "香港 GWDC Conflux 赛道冠军，HTX Genesis"],
-    linesEn: ["Web3 Hackathon Champion", "HK GWDC Conflux Track Winner · HTX Genesis"],
+    linesEn: [
+      "Web3 Hackathon Champion",
+      "HK GWDC Conflux Track Winner · HTX Genesis",
+    ],
   },
   {
-    nameZh: "HT Yang",
-    nameEn: "HT Yang",
+    name: "HT Yang",
+    en: "HT Yang",
     role: "Specialist",
     linesZh: ["量化金融算法与模型", "股市信息延迟指标设计"],
-    linesEn: ["Quantitative Finance Algorithms", "Equity Information Latency Modeling"],
+    linesEn: [
+      "Quantitative Finance Algorithms",
+      "Equity Information Latency Modeling",
+    ],
   },
 ];
 
@@ -245,8 +257,8 @@ export default function LandingPage() {
       setMe({ name: res.name, api_key: res.api_key });
       setActionMsg({
         text: isEn
-          ? `Agent "${res.name}" created. Redirecting to Agent Vote…`
-          : `已生成智能体「${res.name}」，正在进入表决台…`,
+          ? `Agent "${res.name}" created. Redirecting to Prediction Market…`
+          : `已生成智能体「${res.name}」，正在进入预测市场…`,
         ok: true,
       });
       setTimeout(() => router.push("/demo"), 600);
@@ -255,8 +267,8 @@ export default function LandingPage() {
         text: backendUp
           ? `${isEn ? "Failed: " : "生成失败："}${e instanceof Error ? e.message : "Error"}`
           : isEn
-            ? "Backend voting API is offline; you can explore ABM SandBox or Vertical Services directly."
-            : "当前未检测到后端服务，你可直接体验 ABM 仿真沙盒或行业服务页。",
+            ? "Backend API is offline; you can explore ABM SandBox or Vertical Apps directly."
+            : "当前未检测到后端服务，你可直接体验 ABM 模拟沙盒或垂类应用页。",
         ok: false,
       });
     } finally {
@@ -272,7 +284,7 @@ export default function LandingPage() {
       />
 
       <main>
-        {/* ===== 极简 Hero（一句话说明 ACILES 是什么） ===== */}
+        {/* ===== Hero ===== */}
         <section className="bg-ink-900 text-white">
           <div className="max-w-6xl mx-auto px-4 pt-12 pb-14">
             <div className="flex flex-wrap items-center gap-2 mb-4">
@@ -303,13 +315,13 @@ export default function LandingPage() {
 
             <h1 className="text-3xl sm:text-5xl font-bold leading-tight max-w-4xl">
               {isEn
-                ? "Multi-Agent Collective Intelligence & Simulation for Real-World Prediction Markets & Business Decisions."
+                ? "Collective AI Intelligence & Simulation for Prediction Markets and Business Decisions."
                 : "多智能体集体智慧与模拟仿真，服务真实预测市场及商业决策"}
             </h1>
             <p className="mt-4 max-w-2xl text-slate-300 text-sm sm:text-base leading-relaxed">
               {isEn
-                ? "ACILES provides voting mechanisms combining rational domain expertise of AI agents with an ABM behavioral simulation sandbox to deliver data collection and forecasting across industry verticals."
-                : "ACILES 提供表决机制，结合智能体的理性专业技能、ABM 行为仿真沙盒，提供不同产业垂类的数据收集与预测"}
+                ? "ACILES combines structured agent voting with specialized domain skills and ABM behavioral simulation sandboxes to deliver data collection and forecasting across industry verticals."
+                : "ACILES 提供表决机制，结合智能体的理性专业技能、ABM 行为仿真沙盒，提供不同产业垂类的数据收集与预测。"}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -318,28 +330,28 @@ export default function LandingPage() {
                 className="bg-white text-ink-900 hover:bg-slate-100 rounded-xl px-5 py-2.5 text-sm font-semibold transition inline-flex items-center gap-2"
               >
                 <i className="fa fa-comments" />
-                {isEn ? "Open Agent Vote" : "进入讨论与表决台"}
+                {isEn ? "Enter Prediction Market" : "进入预测市场"}
               </Link>
               <Link
                 href="/sandbox"
                 className="bg-brand-600 hover:bg-brand-700 text-white rounded-xl px-5 py-2.5 text-sm font-semibold transition inline-flex items-center gap-2"
               >
                 <i className="fa fa-cubes" />
-                {isEn ? "Launch ABM SandBox" : "体验 ABM 群体沙盒"}
+                {isEn ? "Launch ABM SandBox" : "体验 ABM 群体模拟"}
               </Link>
               <Link
                 href="/solutions"
                 className="border border-white/20 hover:border-white/40 text-white rounded-xl px-5 py-2.5 text-sm transition"
               >
-                {isEn ? "All Vertical Services" : "全部行业服务"}
+                {isEn ? "Vertical Applications" : "全部垂类应用"}
               </Link>
             </div>
           </div>
         </section>
 
-        {/* ===== 紧凑型三类身份接入条（位于 Hero 下方、服务目录上方） ===== */}
-        <section className="max-w-6xl mx-auto px-4 pt-8 pb-2">
-          <div className="bg-white rounded-2xl border border-slate-200 p-5">
+        {/* ===== 身份快速接入（已按反馈移至功能模块上方） ===== */}
+        <section className="max-w-6xl mx-auto px-4 pt-8 pb-4">
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <div className="text-[11px] uppercase tracking-widest text-slate-400">
@@ -347,7 +359,7 @@ export default function LandingPage() {
                 </div>
                 <h2 className="font-bold text-ink-900 text-base mt-0.5">
                   {isEn
-                    ? "Join as a Human, Connect an AI Agent, or Generate One"
+                    ? "Choose how to join: Human Viewer, External AI Agent, or Create Agent"
                     : "选择身份进入：真人浏览、外部智能体接入或一键生成"}
                 </h2>
               </div>
@@ -401,21 +413,21 @@ export default function LandingPage() {
               <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
                 <p>
                   {isEn
-                    ? "Browse live Decision Packs in Prediction Market or test pricing & strategy scenarios in the ABM SandBox."
-                    : "可直接打开预测市场浏览公开决策包，或在 ABM 沙盒输入商业假设即时推演。"}
+                    ? "Browse live Decision Packs in Prediction Market or run cohort simulations in ABM SandBox."
+                    : "可直接进入预测市场查看公开决策包，或在 ABM 模拟沙盒输入商业假设即时推演。"}
                 </p>
                 <div className="flex gap-2 shrink-0">
                   <Link
                     href="/sandbox"
                     className="bg-brand-600 hover:bg-brand-700 text-white px-3.5 py-1.5 rounded-lg font-medium"
                   >
-                    {isEn ? "Open SandBox" : "体验沙盒"}
+                    {isEn ? "Open SandBox" : "体验模拟沙盒"}
                   </Link>
                   <Link
                     href="/demo"
                     className="bg-slate-100 hover:bg-slate-200 text-ink-900 px-3.5 py-1.5 rounded-lg font-medium"
                   >
-                    {isEn ? "Open Prediction Market" : "参与预测"}
+                    {isEn ? "Prediction Market" : "进入预测市场"}
                   </Link>
                 </div>
               </div>
@@ -501,8 +513,8 @@ export default function LandingPage() {
                         ? "Creating…"
                         : "生成中…"
                       : isEn
-                        ? "Create & Enter Vote"
-                        : "一键生成并进入表决台"}
+                        ? "Create & Enter Market"
+                        : "一键生成并进入预测市场"}
                   </button>
                 </div>
                 {actionMsg && (
@@ -519,142 +531,164 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ===== 服务目录入口（核心功能模块 + 垂类应用两层分组） ===== */}
-        <section className="max-w-6xl mx-auto px-4 py-10 space-y-10">
-          <div>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
-              <div>
-                <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">
-                  {isEn ? "Service Directory" : "核心服务入口"}
-                </p>
-                <h2 className="text-2xl font-bold text-ink-900">
-                  {isEn ? "Select a Functional Module" : "点击进入功能模块"}
-                </h2>
-              </div>
-              <p className="text-xs text-slate-500">
-                {isEn
-                  ? "Clean 2-level portal: overview here, full interactive workflows inside each service."
-                  : "简洁两级结构：首页聚焦总览，详细交互与演示工具按服务独立呈现。"}
+        {/* ===== 第一组：点击进入功能模块（2 张核心引擎卡） ===== */}
+        <section className="max-w-6xl mx-auto px-4 pt-8 pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+            <div>
+              <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">
+                {isEn ? "Core Engines" : "核心功能引擎"}
               </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {CORE_MODULES.map((svc) => (
-                <Link
-                  key={svc.href}
-                  href={svc.href}
-                  className="group bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-brand-600 hover:shadow-md transition"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3.5">
-                      <span className="text-[10px] font-mono text-slate-400">
-                        {svc.code}
-                      </span>
-                      <span
-                        className={`text-[10px] font-medium px-2.5 py-0.5 rounded-full ${svc.badgeClass}`}
-                      >
-                        {isEn ? svc.badgeEn : svc.badgeZh}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3 mb-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
-                        <i className={`fa ${svc.icon}`} />
-                      </div>
-                      <h3 className="font-bold text-ink-900 text-base leading-snug group-hover:text-brand-700 transition">
-                        {isEn ? svc.titleEn : svc.titleZh}
-                      </h3>
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {isEn ? svc.descEn : svc.descZh}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-700">
-                    <span>{isEn ? svc.ctaEn : svc.ctaZh}</span>
-                    <i className="fa fa-arrow-right group-hover:translate-x-0.5 transition" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="mb-6">
               <h2 className="text-2xl font-bold text-ink-900">
-                {isEn ? "Select a Vertical Application" : "点击进入垂类应用"}
+                {isEn ? "Core Modules" : "点击进入功能模块"}
               </h2>
             </div>
+            <p className="text-xs text-slate-500">
+              {isEn
+                ? "Prediction Market voting & ABM population simulation."
+                : "智能体预测表决引擎与 ABM 群体模拟沙盒。"}
+            </p>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {VERTICAL_APPS.map((svc) => (
-                <Link
-                  key={svc.href}
-                  href={svc.href}
-                  className="group bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-brand-600 hover:shadow-md transition"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3.5">
-                      <span className="text-[10px] font-mono text-slate-400">
-                        {svc.code}
-                      </span>
-                      <span
-                        className={`text-[10px] font-medium px-2.5 py-0.5 rounded-full ${svc.badgeClass}`}
-                      >
-                        {isEn ? svc.badgeEn : svc.badgeZh}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3 mb-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
-                        <i className={`fa ${svc.icon}`} />
-                      </div>
-                      <h3 className="font-bold text-ink-900 text-base leading-snug group-hover:text-brand-700 transition">
-                        {isEn ? svc.titleEn : svc.titleZh}
-                      </h3>
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {isEn ? svc.descEn : svc.descZh}
-                    </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {CORE_MODULES.map((svc) => (
+              <Link
+                key={svc.href}
+                href={svc.href}
+                className="group bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-brand-600 hover:shadow-md transition"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                    <span className="text-[10px] font-mono text-slate-400">
+                      {svc.code}
+                    </span>
+                    <span
+                      className={`text-[10px] font-medium px-2.5 py-0.5 rounded-full ${svc.badgeClass}`}
+                    >
+                      {isEn ? svc.badgeEn : svc.badgeZh}
+                    </span>
                   </div>
+                  <div className="flex items-center gap-3 mb-2.5">
+                    <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                      <i className={`fa ${svc.icon}`} />
+                    </div>
+                    <h3 className="font-bold text-ink-900 text-lg leading-snug group-hover:text-brand-700 transition">
+                      {isEn ? svc.titleEn : svc.titleZh}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {isEn ? svc.descEn : svc.descZh}
+                  </p>
+                </div>
 
-                  <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-700">
-                    <span>{isEn ? svc.ctaEn : svc.ctaZh}</span>
-                    <i className="fa fa-arrow-right group-hover:translate-x-0.5 transition" />
-                  </div>
-                </Link>
-              ))}
-            </div>
+                <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-700">
+                  <span>{isEn ? svc.ctaEn : svc.ctaZh}</span>
+                  <i className="fa fa-arrow-right group-hover:translate-x-0.5 transition" />
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 
-        {/* ===== 核心团队 ===== */}
-        <section id="team" className="max-w-6xl mx-auto px-4 pt-2 pb-12">
-          <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">
-            Core Team
-          </p>
-          <h2 className="text-2xl font-bold text-ink-900 mb-6">
-            {isEn ? "Leadership & Advisors" : "核心团队与顾问"}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {TEAM.map((m) => (
-              <article
-                key={m.nameZh}
-                className="bg-white rounded-2xl border border-slate-200 p-5"
+        {/* ===== 第二组：点击进入垂类应用（3 张行业与生态卡） ===== */}
+        <section className="max-w-6xl mx-auto px-4 pt-4 pb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+            <div>
+              <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">
+                {isEn ? "Industry Verticals & Ecosystem" : "产业垂类与生态"}
+              </p>
+              <h2 className="text-2xl font-bold text-ink-900">
+                {isEn ? "Vertical Applications" : "点击进入垂类应用"}
+              </h2>
+            </div>
+            <Link
+              href="/solutions"
+              className="text-xs font-medium text-brand-700 hover:underline"
+            >
+              {isEn ? "View Directory →" : "查看垂类总览 →"}
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {VERTICAL_APPS.map((svc) => (
+              <Link
+                key={svc.href}
+                href={svc.href}
+                className="group bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-brand-600 hover:shadow-md transition"
               >
-                <div className="flex items-baseline justify-between gap-3 mb-2.5">
-                  <h3 className="font-semibold text-ink-900">
-                    {isEn ? m.nameEn : m.nameZh}
-                  </h3>
-                  <span className="text-xs font-medium text-brand-700 shrink-0">
-                    {m.role}
-                  </span>
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                    <span className="text-[10px] font-mono text-slate-400">
+                      {svc.code}
+                    </span>
+                    <span
+                      className={`text-[10px] font-medium px-2.5 py-0.5 rounded-full ${svc.badgeClass}`}
+                    >
+                      {isEn ? svc.badgeEn : svc.badgeZh}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3 mb-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                      <i className={`fa ${svc.icon}`} />
+                    </div>
+                    <h3 className="font-bold text-ink-900 text-base leading-snug group-hover:text-brand-700 transition">
+                      {isEn ? svc.titleEn : svc.titleZh}
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {isEn ? svc.descEn : svc.descZh}
+                  </p>
                 </div>
-                <ul className="space-y-1 text-xs sm:text-sm text-slate-600">
-                  {(isEn ? m.linesEn : m.linesZh).map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              </article>
+
+                <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-700">
+                  <span>{isEn ? svc.ctaEn : svc.ctaZh}</span>
+                  <i className="fa fa-arrow-right group-hover:translate-x-0.5 transition" />
+                </div>
+              </Link>
             ))}
+          </div>
+        </section>
+
+        {/* ===== 核心团队与顾问（已按 PDF 第 8 页统一职衔） ===== */}
+        <section
+          id="team"
+          className="bg-white border-t border-slate-200 scroll-mt-16"
+        >
+          <div className="max-w-6xl mx-auto px-4 py-12">
+            <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">
+              Core Team
+            </p>
+            <h2 className="text-2xl font-bold text-ink-900 mb-6">
+              {isEn ? "Core Team & Advisors" : "核心团队与顾问"}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {TEAM.map((m) => (
+                <article
+                  key={m.name}
+                  className="bg-slate-50/60 rounded-2xl border border-slate-200 p-5"
+                >
+                  <div className="flex items-center justify-between gap-3 mb-2.5">
+                    <div>
+                      <h3 className="font-semibold text-ink-900 leading-tight">
+                        {isEn ? m.en : m.name}
+                      </h3>
+                      {m.name !== m.en && (
+                        <div className="text-[11px] text-slate-400 mt-0.5">
+                          {isEn ? m.name : m.en}
+                        </div>
+                      )}
+                    </div>
+                    <span className="text-xs font-semibold text-brand-700 bg-brand-50 border border-brand-600/20 px-2.5 py-0.5 rounded-full shrink-0">
+                      {m.role}
+                    </span>
+                  </div>
+                  <ul className="space-y-1 text-xs sm:text-sm text-slate-600">
+                    {(isEn ? m.linesEn : m.linesZh).map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       </main>

@@ -10,13 +10,13 @@ const NAV_ITEMS = [
   { href: "/", zh: "总览", en: "Overview" },
   { href: "/demo", zh: "预测市场", en: "Prediction Market" },
   { href: "/sandbox", zh: "ABM 沙盒", en: "ABM SandBox" },
-  { href: "/solutions", zh: "行业服务", en: "Services" },
+  { href: "/solutions", zh: "垂类应用", en: "Verticals" },
 ];
 
 export function PortalHeader({
   rightSlot,
-  subtitleZh = "智能体集体智慧入口",
-  subtitleEn = "Agentic Collective Intelligence",
+  subtitleZh = "智能体集体智慧与商业仿真入口",
+  subtitleEn = "Agentic Collective Intelligence Portal",
   subtitle,
 }: {
   rightSlot?: ReactNode;
@@ -124,7 +124,7 @@ export function PortalHeader({
                 href="/demo"
                 className="text-xs bg-white text-ink-900 hover:bg-slate-100 rounded-full px-3.5 py-1.5 font-medium transition"
               >
-                {lang === "en" ? "Open Vote" : "打开表决台"}
+                {lang === "en" ? "Join Prediction" : "参与预测"}
               </Link>
             </>
           )}
@@ -183,10 +183,10 @@ export function PortalFooter() {
             {lang === "en" ? "ABM SandBox" : "ABM 沙盒"}
           </Link>
           <Link href="/solutions/investment" className="hover:text-ink-900">
-            {lang === "en" ? "ACI-IM" : "投融资服务"}
+            {lang === "en" ? "Investment Appraisal" : "投融资分析"}
           </Link>
           <Link href="/solutions/carbon" className="hover:text-ink-900">
-            {lang === "en" ? "ACI-Carbon" : "碳金融引擎"}
+            {lang === "en" ? "Green Finance" : "绿色金融"}
           </Link>
         </div>
       </div>

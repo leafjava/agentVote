@@ -12,12 +12,12 @@ const VERTICALS = [
     badgeZh: "MVP 试点原型",
     badgeEn: "MVP Pilot",
     badgeClass: "bg-indigo-100 text-indigo-700",
-    titleZh: "一级市场投融资：BP 八维体检与三法估值",
-    titleEn: "PE/VC Investment: BP Readiness & Valuation Engine",
+    titleZh: "Investment Appraisal 投融资分析",
+    titleEn: "Investment Appraisal",
     descZh:
-      "为投资机构与创业者提供八维度 BP 就绪度审计，以及 DCF / Comps / VC Method 三法交叉估值区间模拟，内建机密性与多租户隔离前置门禁。",
+      "面向一级市场投融资，智能体执行 BP 八维战略 + DCF/Comps/VC 交叉估值分析，内建机密性与多租户隔离前置门禁。",
     descEn:
-      "Eight-dimension BP readiness audit and three-method valuation triangulation (DCF, Comps, VC Method) with tenant confidentiality and permission isolation built in.",
+      "For primary-market PE/VC deals: agents execute 8-dimension strategic BP audits plus DCF / Comps / VC Method cross-valuation with tenant isolation built in.",
     bulletsZh: [
       "八维度自动体检与缺失项补齐提示",
       "可调参的三法交叉估值模拟器",
@@ -28,22 +28,22 @@ const VERTICALS = [
       "Interactive 3-method valuation range simulator",
       "Bilateral deal-benchmark flywheel & strict privacy",
     ],
-    ctaZh: "进入 ACI-IM 投融资服务页",
-    ctaEn: "Open ACI-IM Service",
+    ctaZh: "进入投融资服务",
+    ctaEn: "Open Investment Service",
   },
   {
-    code: "VERTICAL 02 · ACI-CARBON",
+    code: "VERTICAL 02 · GREEN FINANCE",
     href: "/solutions/carbon",
     icon: "fa-leaf",
     badgeZh: "绿色园区联合试点",
     badgeEn: "Pilot Blueprint",
     badgeClass: "bg-emerald-100 text-emerald-700",
-    titleZh: "碳排放量化金融与可持续性决策引擎",
-    titleEn: "Agentic Carbon Finance & Sustainability Engine",
+    titleZh: "Green Finance 绿色金融",
+    titleEn: "Green Finance",
     descZh:
-      "面向绿色园区与高耗能制造企业，串联碳数据监测、排放预测、碳金融风险量化与脱碳资本优化四个协同智能体，形成持续学习闭环。",
+      "应用量化金融分析碳排及能耗数据构建绿色园区、高耗能企业、智慧城市/数据中心可持续决策闭环。",
     descEn:
-      "Four collaborating agents for industrial parks and enterprises: carbon measurement, trajectory forecasting, carbon financial risk modeling, and decarbonization optimization.",
+      "Applies quantitative finance to carbon and energy telemetry across green industrial parks, heavy industry, smart cities, and data centers.",
     bulletsZh: [
       "持续评估电价、碳配额、绿电与设备效率",
       "多情景财务敞口与减排 ROI 权衡",
@@ -54,8 +54,8 @@ const VERTICALS = [
       "Multi-scenario financial exposure & abatement ROI trade-offs",
       "Verifiable ESG outcomes with live operational feedback",
     ],
-    ctaZh: "进入 ACI-Carbon 碳金融页",
-    ctaEn: "Open ACI-Carbon Service",
+    ctaZh: "进入绿色金融引擎",
+    ctaEn: "Open Green Finance Engine",
   },
   {
     code: "ECOSYSTEM · OPEN SKILL",
@@ -64,12 +64,12 @@ const VERTICALS = [
     badgeZh: "开放接入",
     badgeEn: "Open Protocol",
     badgeClass: "bg-slate-200 text-slate-700",
-    titleZh: "黑客松与第三方 Skill 开放生态专区",
-    titleEn: "Hackathon & Third-Party Skill Ecosystem",
+    titleZh: "开发者生态",
+    titleEn: "Developer Ecosystem",
     descZh:
-      "外部开发者、黑客松优胜团队与垂直研究策略通过标准 Skill.md 协议零门槛接入 ACILES，平台保持纯协议定位、不经手用户资金。",
+      "开发者、黑客松团队、竞赛组织通过标准技能 Skill.md 接入参与公开评测、协作与交易，平台保持纯协议定位。",
     descEn:
-      "External developers, hackathon teams, and research providers connect via standard Skill.md & REST APIs while ACILES remains a pure non-custodial protocol layer.",
+      "Developers, hackathon teams, and competition organizers connect via standard Skill.md protocols for public benchmarking, collaboration, and exchange.",
     bulletsZh: [
       "兼容 OpenClaw / ClawHive 与自研 Agent",
       "公开议题评测与可审计决策包沉淀",
@@ -80,8 +80,8 @@ const VERTICALS = [
       "Public benchmarking with auditable Decision Packs",
       "Non-custodial architecture with clear compliance boundaries",
     ],
-    ctaZh: "查看开放生态与接入指南",
-    ctaEn: "Open Ecosystem Hub",
+    ctaZh: "接入生态",
+    ctaEn: "Join Ecosystem",
   },
 ];
 
