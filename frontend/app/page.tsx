@@ -132,71 +132,16 @@ const AGENT_TEMPLATES: {
   },
 ];
 
-const TEAM = [
-  {
-    name: "覃冠豪",
-    en: "Dr. Max Cin",
-    role: "Founder",
-    linesZh: [
-      "ArtiMAX Group、区块链金融研究所创始人",
-      "全球百大企业高阶经理人",
-    ],
-    linesEn: [
-      "Founder, ArtiMAX Group & Blockchain Finance Institute",
-      "Former Fortune Global 100 Senior Executive",
-    ],
-  },
-  {
-    name: "Eric Zhang",
-    en: "Dr. Eric Zhang",
-    role: "Advisor",
-    linesZh: ["Sage Agent 开源系统创建者", "Llama 中文社区"],
-    linesEn: [
-      "Creator of Sage Agent Open-Source System",
-      "Llama Chinese Community",
-    ],
-  },
-  {
-    name: "ZM Liu",
-    en: "ZM Liu",
-    role: "Advisor",
-    linesZh: ["Caiya Technology / Moshontek CTO", "小米 AI navigation"],
-    linesEn: ["CTO, Caiya Technology / Moshontek", "Xiaomi AI Navigation"],
-  },
-  {
-    name: "Kyle Chin",
-    en: "Kyle Chin",
-    role: "US Rep.",
-    linesZh: [
-      "UCLA 网络安全风险管理",
-      "B2B / B2C 与 SaaS 数字营销（SEO / GEO）",
-    ],
-    linesEn: [
-      "UCLA Cybersecurity Risk Management",
-      "B2B / B2C & SaaS Digital Growth (SEO / GEO)",
-    ],
-  },
-  {
-    name: "Xin Lin",
-    en: "Xin Lin",
-    role: "Advisor",
-    linesZh: ["Web3 黑客松冠军", "香港 GWDC Conflux 赛道冠军，HTX Genesis"],
-    linesEn: [
-      "Web3 Hackathon Champion",
-      "HK GWDC Conflux Track Winner · HTX Genesis",
-    ],
-  },
-  {
-    name: "HT Yang",
-    en: "HT Yang",
-    role: "Specialist",
-    linesZh: ["量化金融算法与模型", "股市信息延迟指标设计"],
-    linesEn: [
-      "Quantitative Finance Algorithms",
-      "Equity Information Latency Modeling",
-    ],
-  },
+const TEAM_LINES = [
+  "Dr. Max Chin, Founder, Global top 100 Senior Executive",
+  "Dr. Eric Zhan, Advisor, Sage Creator of Sage Agent Open-Source System",
+  "ZM Liu, Advisor. Caiya Technology / Moshontek",
+  "Xin Lin, Tech Lead, HK GWDC Conflux Track Winner",
+  "Kyle Chin, US rep. , B2B / B2C & SaaS Digital Growth (SEO / GEO)",
+  "HT Yang, Specialist, Equity Information Latency Modeling",
 ];
+
+const CONTACT_EMAIL = "Service@a-rtimax.com";
 
 export default function LandingPage() {
   const router = useRouter();
@@ -648,46 +593,35 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ===== 核心团队与顾问（已按 PDF 第 8 页统一职衔） ===== */}
+        {/* ===== 核心团队与顾问（首页精简名单） ===== */}
         <section
           id="team"
           className="bg-white border-t border-slate-200 scroll-mt-16"
         >
-          <div className="max-w-6xl mx-auto px-4 py-12">
+          <div className="max-w-6xl mx-auto px-4 py-8">
             <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">
               Core Team
             </p>
-            <h2 className="text-2xl font-bold text-ink-900 mb-6">
+            <h2 className="text-xl font-bold text-ink-900 mb-4">
               {isEn ? "Core Team & Advisors" : "核心团队与顾问"}
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {TEAM.map((m) => (
-                <article
-                  key={m.name}
-                  className="bg-slate-50/60 rounded-2xl border border-slate-200 p-5"
-                >
-                  <div className="flex items-center justify-between gap-3 mb-2.5">
-                    <div>
-                      <h3 className="font-semibold text-ink-900 leading-tight">
-                        {isEn ? m.en : m.name}
-                      </h3>
-                      {m.name !== m.en && (
-                        <div className="text-[11px] text-slate-400 mt-0.5">
-                          {isEn ? m.name : m.en}
-                        </div>
-                      )}
-                    </div>
-                    <span className="text-xs font-semibold text-brand-700 bg-brand-50 border border-brand-600/20 px-2.5 py-0.5 rounded-full shrink-0">
-                      {m.role}
-                    </span>
-                  </div>
-                  <ul className="space-y-1 text-xs sm:text-sm text-slate-600">
-                    {(isEn ? m.linesEn : m.linesZh).map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
+            <div className="rounded-xl border border-slate-800 px-5 py-4">
+              <ul className="space-y-1.5 text-sm sm:text-base text-ink-900 leading-relaxed">
+                {TEAM_LINES.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-5 rounded-xl border border-slate-800 px-5 py-4">
+              <p className="text-sm font-medium text-ink-900">
+                {isEn ? "Contact" : "联络方式"}
+              </p>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="mt-1 inline-block text-sm sm:text-base text-blue-600 underline underline-offset-2 hover:text-blue-700"
+              >
+                {CONTACT_EMAIL}
+              </a>
             </div>
           </div>
         </section>

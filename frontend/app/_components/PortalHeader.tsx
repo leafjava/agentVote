@@ -180,17 +180,17 @@ export function PortalFooter() {
 
           <div className="space-y-1.5 md:text-right shrink-0">
             <p className="font-semibold text-ink-900">
-              {lang === "en" ? "Address" : "联系方式 / Address"}
+              {lang === "en" ? "Contact" : "联络方式"}
             </p>
             <p className="text-slate-600">
               L.A. US / Shanghai, CN / Taipei, TW
             </p>
             <p>
               <a
-                href="mailto:service@a-rtimax.com"
-                className="text-ink-900 underline underline-offset-4 hover:text-brand-700 transition"
+                href="mailto:Service@a-rtimax.com"
+                className="text-blue-600 underline underline-offset-4 hover:text-blue-700 transition"
               >
-                service@a-rtimax.com
+                Service@a-rtimax.com
               </a>
             </p>
           </div>
