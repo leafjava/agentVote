@@ -7,7 +7,7 @@ const COPY = {
   zh: {
     eyebrow: "内部草稿 · 未列入门户导航 · 先不上主页",
     title: "律所法律服务 Agent",
-    lead: "律师分析案件、接待客户时，先要查清这件事相关的法条，再对照自己过去办过的案例。这些检索和整理，原先大量落在助理身上。这个模块先帮律所把这两步接起来：公开法规可以检索，所内案例可以对照，结果带来源，方便律师核对。",
+    lead: "律师分析案件、接待客户时，先要查清这件事相关的法条，再对照自己过去办过的案例。这些检索和整理，原先大量落在助理身上。这个模块先帮律所把这两步接起来：公开法规可以检索，所内案例可以对照，结果带来源，方便律师核对。交付上按企业私有助手来做：合同、案卷和客户档案留在律所自己的环境里，本地建库，再用本地模型做搜索、问答、信息提取和报告整理。",
     draftNote:
       "这是讨论用草稿。首页、导航和现有三个产业应用都不放这个入口。完善并确认后，再考虑把它做成第四个产业应用。",
     jobTitle: "律师问一次，系统先找齐依据",
@@ -33,6 +33,16 @@ const COPY = {
       "国家法规和判例的名词比较统一，同一类案件通常使用同一套说法。公开资料适合先做成可检索的 Wiki，内部案例再转成 RAG。",
       "基金和外贸的用词往往各说各话，后面还要先清洗名词，才能稳定检索。律所这一块做成后，同一套方法再拿去和基金投资谈：把过往投资案例放进 RAG。",
       "参考文章讲的是同一条逻辑：公开资料负责检索，内部文档负责入库。那篇文章里的工厂例子只用来说明方法，不是这个模块要交付的内容。",
+      "律所的合同、案卷和客户档案不适合随便离开本所环境。所以这个模块按私有助手交付：资料留在客户电脑或客户指定的机器上，不把案卷默认送到外部接口。",
+    ],
+    privateTitle: "交付方式：资料留在客户环境",
+    privateLead:
+      "企业私有 AI 助手补上的是交付方式。第一版可以先在开发电脑上跑通，再按客户机器安装。公开法规可以预装或定期更新；所内材料只进入该客户自己的库。",
+    privateSteps: [
+      { t: "律所内部资料", d: "合同、案卷、客户档案、法规摘录和所内说明，先收进本所环境。" },
+      { t: "本地知识库", d: "公开法规做成可检索目录，内部案例转成 Markdown 后分段入库。" },
+      { t: "本地模型", d: "用 Ollama 一类本地模型做搜索、问答、信息提取和报告整理。" },
+      { t: "律师核对", d: "回答带来源。律师仍负责判断和对外口径。" },
     ],
     flowTitle: "两层资料，分开接入",
     flows: [
@@ -50,13 +60,23 @@ const COPY = {
       "不先报一个很高的总价。第一步只帮律所建一个能用的 Agent，接上国家法规公开网站，让所里先有检索法条的基础。",
       "第二步再看内部资料：过去有多少案例，文件有多大，是扫描件还是已经可复制的文本。确认后再转成 Markdown，进入 RAG，并按实际体量单独报价。",
       "有了可演示的雏形，再去找正在谈合作的律所。先让对方用起来，再决定内部资料要不要接入。",
+      "安装、定制和后续维护可以按部署深度分开谈。下面的定价构想只放在这张隐藏页里，用来验证市场，主站不展示。",
+    ],
+    pricePlanTitle: "产品定价构想",
+    pricePlanLead:
+      "这些是用来验证市场的尝试报价，不是后面技术成本的加总。个人安装、工作室知识库、企业定制和月维护，对应的是部署深度。",
+    pricePlans: [
+      { name: "个人私有 AI 安装", value: "¥299～999" },
+      { name: "小型工作室知识库", value: "¥1,999～4,999" },
+      { name: "企业定制部署", value: "¥5,000～30,000" },
+      { name: "后续维护", value: "¥199～999 / 月" },
     ],
     laterTitle: "现在做到哪一步",
     later:
       "当前只出草稿，供下午或电话讨论后继续改。有人提到争取周五前整合一版，也可以先把草稿做稳，不急着上主页。基金投资是后一步，不在这一版展开。",
     costTitle: "技术成本草稿",
     costLead:
-      "下面只估技术成本，不含对外售价。单价来自 2026 年 12 月 23 日查阅的公开价目，正式报价前要再核对官网。隐藏页可以讨论这些数字，主站不展示。",
+      "下面只估技术成本，不含对外售价。云端接口按 2026 年 12 月 23 日查阅的公开价目估算。若改在客户电脑上用 Ollama 本地运行，模型调用费可以接近 0，成本转到本机配置、安装调试和售后。正式报价前要再核对官网。隐藏页可以讨论这些数字，主站不展示。",
     priceTitle: "公开单价",
     prices: [
       {
@@ -103,6 +123,11 @@ const COPY = {
         value: "¥0 或约 ¥65 / 月",
         note: "先复用现有演示机则增量为 0。容量不够时，再加一台 2 核 4GB，按公开价约 ¥65 / 月。",
       },
+      {
+        name: "本地 Ollama",
+        value: "模型调用约 ¥0",
+        note: "资料和模型都留在客户环境时，不按云端 token 计费。需要另计的是电脑配置、安装、知识库整理和后续维护。",
+      },
     ],
     onceTitle: "1,000 个内部案例的一次性技术费用",
     once: [
@@ -117,14 +142,14 @@ const COPY = {
       "模型调用费在这个用量下不高。真正要单列的是接入、清洗、核对和后续服务时间。",
     ],
     talkTitle: "和对外报价分开",
-    talk: "录音里提到先用大约 3 万的起步口径去谈，那是商务讨论，不是上面的技术成本加总。币种、是否含税、含多少服务时间，都还没定。内部案例接入后再单独报价。",
+    talk: "录音里提到先用大约 3 万的起步口径去谈，那是商务讨论，不是技术成本加总。上面的定价构想是另一套市场验证口径。币种、是否含税、含多少服务时间，都还没定。内部案例接入后再单独报价。",
     sourceNote:
       "价目来源：DeepSeek API Docs Models & Pricing；Kimi 开放平台首页及 K3.1 Pro 缓存说明；腾讯云轻量应用服务器价格总览。汇率未折算，美元和人民币分开列。",
   },
   en: {
     eyebrow: "Internal draft · not in portal navigation · not on the homepage",
     title: "Legal Service Agent for Law Firms",
-    lead: "When a lawyer analyzes a matter or meets a client, the first work is to find the relevant statutes and then compare the firm’s own past matters. Much of that retrieval used to sit with assistants. This module connects those two steps: public law can be searched, internal matters can be compared, and every answer keeps its sources for the lawyer to check.",
+    lead: "When a lawyer analyzes a matter or meets a client, the first work is to find the relevant statutes and then compare the firm’s own past matters. Much of that retrieval used to sit with assistants. This module connects those two steps: public law can be searched, internal matters can be compared, and every answer keeps its sources for the lawyer to check. Delivery follows a private assistant: contracts, case files, and client records stay in the firm’s own environment, the knowledge base is built locally, and a local model handles search, questions, extraction, and report drafting.",
     draftNote:
       "This is a discussion draft. It is not linked from the homepage, navigation, or the three current industry applications. After review, it can be considered as a fourth vertical.",
     jobTitle: "One question, sources gathered first",
@@ -150,6 +175,16 @@ const COPY = {
       "National regulations and case materials use relatively stable terms. The same kind of matter is usually described in the same language. Public materials can become a searchable wiki first; internal matters can then enter RAG.",
       "Funds and trade businesses often use different words for similar facts, so terms need cleaning before retrieval is stable. After the law-firm module works, the same method can be taken to investment funds, with past investment cases placed in RAG.",
       "The reference article describes the same logic: public materials are searched, internal documents are ingested. The factory example in that article only explains the method. It is not what this module delivers.",
+      "A firm’s contracts, case files, and client records should not leave the firm by default. This module is delivered as a private assistant: materials stay on the client computer or a machine the client designates, and case files are not sent to an outside API by default.",
+    ],
+    privateTitle: "Delivery: materials stay in the client environment",
+    privateLead:
+      "The private AI assistant adds the delivery method. The first version can run on the development computer, then be installed on the client machine. Public regulations can be preloaded or updated on a schedule. Internal materials enter only that client’s own store.",
+    privateSteps: [
+      { t: "Firm materials", d: "Contracts, case files, client records, regulation excerpts, and internal notes are collected inside the firm." },
+      { t: "Local knowledge base", d: "Public regulations become a searchable catalog. Internal matters are converted to Markdown and stored in passages." },
+      { t: "Local model", d: "A local model such as Ollama handles search, questions, extraction, and report drafting." },
+      { t: "Lawyer review", d: "Answers keep their sources. The lawyer still owns the judgment and the external wording." },
     ],
     flowTitle: "Two bodies of material, connected separately",
     flows: [
@@ -167,13 +202,23 @@ const COPY = {
       "Do not open with a large total price. First build a usable agent and connect public national regulations, so the firm has a working statute search.",
       "Then look at internal material: how many past matters, how large the files are, and whether they are scans or already selectable text. Convert to Markdown and RAG only after that, and quote that step separately by actual volume.",
       "Once a prototype can be shown, take it to firms already in cooperation talks. Let them use the public-law base first, then decide whether internal files should be added.",
+      "Installation, customization, and later maintenance can be discussed by deployment depth. The price ideas below stay on this hidden page for market testing. They are not shown on the main site.",
+    ],
+    pricePlanTitle: "Product price ideas",
+    pricePlanLead:
+      "These are trial prices for market testing, not the sum of the technical costs below. Personal installation, a studio knowledge base, enterprise deployment, and monthly maintenance correspond to deployment depth.",
+    pricePlans: [
+      { name: "Personal private AI install", value: "¥299–999" },
+      { name: "Small studio knowledge base", value: "¥1,999–4,999" },
+      { name: "Enterprise custom deployment", value: "¥5,000–30,000" },
+      { name: "Ongoing maintenance", value: "¥199–999 / month" },
     ],
     laterTitle: "Where this draft stands",
     later:
       "This version is a draft for discussion this afternoon or by phone. A Friday integrated version was mentioned; the draft can also be stabilized first without rushing onto the homepage. Fund investment is a later step and is not expanded here.",
     costTitle: "Technical cost draft",
     costLead:
-      "The figures below are technical cost only, not a client price. Unit prices were checked on 23 December 2026 and should be rechecked on the official pages before any quote. They can be discussed on this hidden page. They are not shown on the main site.",
+      "The figures below are technical cost only, not a client price. Cloud API estimates use public prices checked on 23 December 2026. If the model runs locally with Ollama on the client computer, model call cost can be near zero, and the cost moves to machine setup, installation, and support. Recheck official pages before any quote. These figures can be discussed on this hidden page. They are not shown on the main site.",
     priceTitle: "Published unit prices",
     prices: [
       {
@@ -220,6 +265,11 @@ const COPY = {
         value: "¥0 or about ¥65 / month",
         note: "Reuse the current demo server and the increment is 0. If capacity is short, add one 2-core 4 GB instance at the listed ¥65 / month.",
       },
+      {
+        name: "Local Ollama",
+        value: "Model calls about ¥0",
+        note: "When materials and the model stay in the client environment, there is no cloud token bill. Machine setup, installation, knowledge-base preparation, and later maintenance are counted separately.",
+      },
     ],
     onceTitle: "One-time technical cost for 1,000 internal matters",
     once: [
@@ -234,7 +284,7 @@ const COPY = {
       "At this volume, model fees are small. The items to price separately are connection, cleaning, review, and ongoing service time.",
     ],
     talkTitle: "Keep this separate from the client price",
-    talk: "The recording mentioned opening around 30,000. That is a commercial discussion point, not the sum of the technical costs above. Currency, tax, and included service time are not decided. Internal matters are quoted later, as a separate step.",
+    talk: "The recording mentioned opening around 30,000. That is a commercial discussion point, not the sum of the technical costs. The price ideas above are a separate market-test range. Currency, tax, and included service time are not decided. Internal matters are quoted later, as a separate step.",
     sourceNote:
       "Sources: DeepSeek API Docs Models & Pricing; Kimi API platform homepage and K3.1 Pro cache notes; Tencent Cloud Lighthouse price overview. USD and CNY are listed separately, without an exchange-rate conversion.",
   },
@@ -292,6 +342,25 @@ export default function LegalAgentPreviewPage() {
           ))}
         </section>
 
+        <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+          <h2 className="text-xl font-bold text-ink-900">{t.privateTitle}</h2>
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">{t.privateLead}</p>
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-4 gap-3">
+            {t.privateSteps.map((item, index) => (
+              <article
+                key={item.t}
+                className="rounded-xl border border-slate-200 bg-slate-50 p-4"
+              >
+                <div className="text-[11px] font-mono text-slate-400">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+                <h3 className="mt-2 font-semibold text-ink-900">{item.t}</h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.d}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section>
           <h2 className="text-xl font-bold text-ink-900">{t.flowTitle}</h2>
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -314,6 +383,22 @@ export default function LegalAgentPreviewPage() {
               {paragraph}
             </p>
           ))}
+        </section>
+
+        <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+          <h2 className="text-xl font-bold text-ink-900">{t.pricePlanTitle}</h2>
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">{t.pricePlanLead}</p>
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {t.pricePlans.map((item) => (
+              <article
+                key={item.name}
+                className="rounded-xl border border-slate-200 bg-slate-50 p-4"
+              >
+                <div className="text-sm text-slate-500">{item.name}</div>
+                <div className="mt-1 font-semibold text-ink-900">{item.value}</div>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
@@ -355,7 +440,7 @@ export default function LegalAgentPreviewPage() {
 
           <div>
             <h3 className="font-semibold text-ink-900">{t.runTitle}</h3>
-            <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="mt-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
               {t.runs.map((item) => (
                 <article
                   key={item.name}
