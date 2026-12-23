@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "协助律所搭建智能体服务 · ACILES",
+  title: "律所专业 AI Agent · ACILES",
   description:
-    "内部预览：如何帮法律服务公司搭建 Agent，接入公开资料，把内部案例做成向量库，并支持 RAG。本页不在门户导航中展示。",
+    "内部预览：律所可获得的专业 AI Agent，以及公开法规检索、所内案例向量库和 RAG 的搭建方式。本页不在门户导航中展示。",
   robots: {
     index: false,
     follow: false,
