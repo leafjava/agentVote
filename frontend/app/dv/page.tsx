@@ -6,16 +6,10 @@ import { useLang } from "../_components/LanguageContext";
 const COPY = {
   zh: {
     eyebrow: "内部草稿 · 未列入门户导航 · 先不上主页",
-    title: "律所专业 AI Agent：让依据找得到、看得懂、答得准",
-    lead: "律所的资料并不少。公开法规在外部网站，本所旧案在案卷和共享盘，合同与客户档案又各有权限。律师分析案件、接待客户时，原先大量时间花在查法条、翻旧案、核对哪一版还能用。我们提供的专业 AI Agent，就是先把这些依据找齐，再交给律师判断。",
+    title: "为律所搭建私有 AI Agent",
+    lead: "律所的资料并不少。公开法规在外部网站，本所旧案在案卷和共享盘，合同与客户档案又各有权限。律师分析案件、接待客户时，原先大量时间花在查法条、翻旧案、核对哪一版还能用。我们协助律所搭建私有 Agent，将公开法律资料与本所授权案卷接入同一工作入口，先检索依据，再生成可核验的答复。搭建、建库、接入和验收均由我们协助完成。",
     draftNote:
-      "这是讨论用草稿。首页、导航和现有三个产业应用都不放这个入口。",
-    problemTitle: "资料很多，难的是找对依据",
-    problem: [
-      "熟悉业务的律师和助理知道哪份法规已经修订，也知道同一份案卷能不能拿去对外说明。接入 AI 以后，这些原来靠经验做的判断，也要让系统做对：哪份条文是现行有效的，哪份只是所内参考，哪些内容可以写进给客户的答复。",
-      "比如，一部法规刚公布修订稿，旧条文仍在检索结果里；一份内部意见标着仅供所内讨论；另一份已结案卷宗只有主办律师可以看。如果只把这些材料一起丢进知识库，系统很可能挑一份看起来最相关的来答。上传得晚，不代表已经生效；律师有权阅读的材料，也不见得能放进对外口径。",
-      "所以律所建这套能力，可以先分清三件事：现行规则按哪版执行，Agent 到哪里找公开依据，本所过去怎么处理又到哪里查。",
-    ],
+      "以本地部署为起点，逐步接入律所已有的文档、案卷和业务系统。",
     offerTitle: "通过我们，律所可以得到什么样的专业 AI Agent",
     offerLead:
       "律师问一次，Agent 先找法条和本所旧案，并带来源。判断和对外口径仍由律师负责。资料留在律所自己的环境里。",
@@ -36,44 +30,9 @@ const COPY = {
         d: "把法条、相关案例和待核对点收成一页。律师少做一轮翻找，仍负责判断、取舍和对外说明。",
       },
     ],
-    threeTitle: "先分清三件事",
-    threes: [
-      {
-        t: "规则按哪版执行",
-        d: "公开法规以现行有效文本为准。修订中、已废止或仅供参考的材料单独标记，不拿来当现行依据。",
-      },
-      {
-        t: "公开依据到哪里找",
-        d: "外部公开资料做成可检索目录。Agent 查的是这份目录和原文出处，并保留法规之间的引用关系。",
-      },
-      {
-        t: "本所旧案到哪里查",
-        d: "所内案例转成向量库文件，只进入该客户自己的库。提问时先按权限取出相关片段，再整理回答。",
-      },
-    ],
-    wikiTitle: "公开法规：先整理成能顺着查的目录",
-    wiki: [
-      "公开法规适合先做成可检索目录。可以把它理解为一本按法规、条款和主题互相链接的手册。打开一条法条，能看到相关条款、上位规定和原文出处。比起在一层层网页里翻找，这种组织方式能让律师顺着问题找到下一份依据。",
-      "写进目录的每一条，都标清生效状态、适用范围和原文地址。哪些内容可以给 Agent 引用，也要有明确标记。公开法规可以预装，也可以定期更新。法规更新后，替换有效文本即可，不必为了这一次更新重新训练模型。",
-      "不用一开始就把所有公开网站都接进来。先挑几类常被问、答错会返工的问题，把相关法规和条款整理清楚。正式口径仍由律师确认。",
-    ],
-    ragTitle: "所内案例：回答之前先找资料",
-    ragExplain: [
-      "如果律师问“这类争议本所过去怎么处理”，Agent 先在它有权访问的案卷里找相关段落，再结合这些资料回答。这种先检索、再根据查到的内容生成回答的方式，就是 RAG。",
-      "很多人觉得系统答得不准，往往是资料找得不对。该找到的旧案漏了，或者混进了无关卷宗，后面的回答都会偏。所以入库后要抽查：已知案例能不能找回原文，无权限账号能不能看到。",
-      "有时案例已经找对，答案仍可能出错。问题可能出在更早一步：案卷入库时是怎么切成一段一段的。争点、事实、处理结果如果被拆开，系统只拿到其中一句，就看不懂这份案例到底说明了什么。",
-      "判断一段切得合不合理，可以把这一段单独拿给新同事看：他能否看明白这是哪一类案件、争议是什么、本所当时怎么处理。案号、日期、业务类型和访问范围要跟着段落一起保存。",
-    ],
-    agentTitle: "专业 Agent：把公开规则和本所记录用到一起",
-    agentExplain: [
-      "只查法条，能回答“这件事相关规定是什么”。只查旧案，能回答“本所过去怎么处理”。律师更常问的是另一句：这件事现在该依据什么，所里有没有相近做法，还有哪些点需要核对。",
-      "要回答这句话，Agent 要把两边材料凑齐。公开法规给出规则，本所向量库给出旧案片段。两边结果分开列出，再收成一页，并附上条文出处和案例来源，方便律师核对。",
-      "目录和向量库都没有足够材料时，Agent 说明未检索到，并列出已查范围。缺一条依据时要明说，这比给出一段看起来完整的空话更有用。",
-      "合同、案卷和客户档案留在客户自己的环境里。本地建库，再用本地模型做搜索、问答、提取和报告。第一版可以先在开发电脑上跑通：导入资料，本地知识库，Ollama，问答和出处。",
-    ],
     buildTitle: "我们怎么帮律所把这套 Agent 建起来",
     buildLead:
-      "律所打开这一页，除了知道能得到什么，也要知道我们具体怎么协助搭建。建立功能分成四步。",
+      "从部署环境、公开资料接入、内部向量库到 RAG 问答，提供四项搭建服务。",
     toc: [
       { href: "#setup", k: "01", t: "帮法律服务公司搭建 Agent" },
       { href: "#public", k: "02", t: "接入外部公开资料，供智能体检索查询" },
@@ -94,7 +53,7 @@ const COPY = {
       },
       {
         t: "设定 Agent 职责",
-        d: "给 Agent 固定三件事：查公开法规、查本所授权案例、把找到的材料收成一页并标出处。",
+        d: "配置 Agent 的检索工具、身份授权、任务流程和输出模板。可接入律所既有案卷管理系统的只读接口，记录任务进度、检索范围及引用依据，支持中断后恢复。",
       },
       {
         t: "接上两类资料入口",
@@ -102,7 +61,7 @@ const COPY = {
       },
       {
         t: "先交付可试用的一版",
-        d: "先让所里用公开法规检索。内部案例等文件范围、扫描件比例和权限确认后，再单独接入。",
+        d: "交付可运行的 Agent、部署配置、公开检索工具、所内文档导入入口及操作说明。以律师选定的场景完成试运行，再按材料范围接入内部案例。",
       },
     ],
     publicTitle: "2. 如何把外部公开资料接入，供智能体检索、查询",
@@ -110,8 +69,8 @@ const COPY = {
       "公开法规和公开资料先整理成可检索目录。Agent 查的是这份目录和原文出处。",
     publicSteps: [
       {
-        t: "选定公开来源",
-        d: "先接国家法规等公开网站，以及通行法律名词。每条资料保留来源地址、发布机关和生效状态。",
+        t: "选定公开来源与更新机制",
+        d: "与律师确认可用的官方法律法规、公开裁判文书和监管文件来源。通过授权 API 或公开文件定期采集，记录发布机关、原文链接、发布日期及施行状态。",
       },
       {
         t: "采集并整理文本",
@@ -119,11 +78,11 @@ const COPY = {
       },
       {
         t: "做成可跳转的目录",
-        d: "按法规、条款和主题建目录。页面之间保留引用关系，律师可以从一条法条点到相关条款和原文。",
+        d: "按法规、条款、主题建立 Wiki 式目录及全文索引。明确记录引用、修订、废止及上下位关系，供律师和 Agent 顺着关系查询。",
       },
       {
         t: "交给 Agent 检索",
-        d: "Agent 按法规名称、条款和案件关键词查询这份目录，返回条文、出处和相关页。需要更新时，按来源重新采集并替换旧文本。",
+        d: "提供关键词、条款编号及语义查询工具，返回有来源的片段。按来源增量同步，保留历史版本并标记现行文本；按问题涉及的时间筛选适用版本。",
       },
     ],
     vectorTitle: "3. 如何把律所内部的案例建立向量库文件",
@@ -136,19 +95,19 @@ const COPY = {
       },
       {
         t: "转成可处理文本",
-        d: "可复制文本直接整理。扫描件先做文字识别。统一转成 Markdown，保留案号、日期、业务类型和来源文件名。",
+        d: "加载 PDF、Word 和扫描件，按需用本地 OCR 提取文本。清理重复页、页眉页脚，按律所规则脱敏姓名、证件号等数据，保留原文件定位及授权标签。",
       },
       {
         t: "分段并写上权限",
-        d: "按争点把事实、处理过程和结果放在一起。每一段带上案例编号、位置和访问范围。",
+        d: "按案由、争点和条文结构切分；将事实、适用条件、处理过程、结果及例外尽量放在同一段，跨段保留上下文引用。每段记录案号、页码、日期与访问范围。",
       },
       {
         t: "生成向量库文件",
-        d: "用本地向量模型把各段写成向量，保存为本所的向量库文件和原文对照。库文件留在客户环境。",
+        d: "使用本地 Embedding 模型把片段编码为向量，同时保存关键词索引、文本片段、元数据及原文定位。向量库在律所环境持久化，新文件或修订文件按文档 ID 增量重建索引。",
       },
       {
         t: "入库后抽查",
-        d: "用几件已知案例试检索，核对能否找回原文、出处是否正确、无权限账号是否看不到。",
+        d: "使用律师标注的典型问题统计召回率和精确率，抽查原文定位、修改删除后的索引一致性及越权检索拦截。",
       },
     ],
     ragTitle2: "4. 如何支持 Agent 进行 RAG",
@@ -157,15 +116,15 @@ const COPY = {
     ragSteps: [
       {
         t: "接收问题",
-        d: "律师提出案件问题后，Agent 先抽出法规名称、条款、案由和关键词，并确认当前账号能看哪些内部材料。",
+        d: "律师提出问题后，Agent 先识别案由、争点、条款和适用时间，生成问题向量，并核对当前用户身份、案卷访问权限及对外引用范围。",
       },
       {
-        t: "两边同时检索",
-        d: "公开资料在法规目录里查现行条文。内部案例在本所向量库里查相近片段。两边结果分开列出。",
+        t: "混合检索与重排",
+        d: "通过关键词和向量相似度同时召回公开法规与获授权的本所案例，再对候选片段重排（Rerank），按相关性、适用版本及权限选取证据。",
       },
       {
         t: "把检索结果交给模型",
-        d: "只把这次检索到的片段和出处放进回答上下文。模型根据这些材料整理答复，并写明每条依据来自哪部法规或哪份案例。",
+        d: "将重排后的片段、原文定位及任务指令组装进提示词，由本地大模型生成结构化答复。每项关键论点绑定对应条文或案卷引用。",
       },
       {
         t: "找不到就明确说明",
@@ -239,16 +198,10 @@ const COPY = {
   },
   en: {
     eyebrow: "Internal draft · not in portal navigation · not on the homepage",
-    title: "A professional AI agent for law firms: find the basis, read it clearly, answer accurately",
-    lead: "Law firms already have plenty of material. Public regulations sit on outside sites, past matters sit in files and shared drives, and contracts and client records each have their own access rules. When a lawyer analyzes a matter or meets a client, much of the time used to go to finding statutes, opening old files, and checking which version still applies. The professional AI agent we provide gathers those sources first, then leaves the judgment to the lawyer.",
+    title: "Build a private AI agent for your law firm",
+    lead: "Law firms already have plenty of material. Public regulations sit on outside sites, past matters sit in files and shared drives, and contracts and client records each have their own access rules. When a lawyer analyzes a matter or meets a client, much of the time used to go to finding statutes, opening old files, and checking which version still applies. We help law firms deploy a private agent that connects public legal sources and authorized case files, retrieves evidence, and generates reviewable answers. We assist with deployment, indexing, integration and acceptance testing.",
     draftNote:
-      "This is a discussion draft. It is not linked from the homepage, navigation, or the three current industry applications.",
-    problemTitle: "The material is there. The hard part is finding the right basis",
-    problem: [
-      "An experienced lawyer or assistant knows which regulation has been amended, and whether a file can be used in an external explanation. After AI is connected, those judgments still have to be made correctly: which text is currently in force, which note is only for internal reference, and what may go into a reply to a client.",
-      "For example, an amended draft may already be public while the old article still appears in search; an internal opinion may be marked for firm discussion only; a closed file may be visible only to the handling lawyer. If all of that is dropped into one store, the system may pick whichever text looks most relevant. A later upload is not the same as a text in force. Material a lawyer may read is not automatically material that may go into an external reply.",
-      "A firm can start by separating three things: which version of the rule applies, where the agent finds public authority, and where it looks up how this firm handled the matter before.",
-    ],
+      "Start with on-premises deployment, then connect existing documents, matter files and business systems.",
     offerTitle: "What professional AI agent a firm can get from us",
     offerLead:
       "A lawyer asks once. The agent first finds the statutes and the firm’s past matters, and keeps the sources. Judgment and external wording stay with the lawyer. The materials stay in the firm’s own environment.",
@@ -269,44 +222,9 @@ const COPY = {
         d: "Collect statutes, related matters, and points to verify on one page. The lawyer spends less time searching, and still owns the judgment and the external explanation.",
       },
     ],
-    threeTitle: "Separate three things first",
-    threes: [
-      {
-        t: "Which version of the rule applies",
-        d: "Public regulations follow the text currently in force. Drafts, repealed texts, and reference-only material are marked separately.",
-      },
-      {
-        t: "Where public authority is found",
-        d: "External public materials become a searchable catalog. The agent searches that catalog and the original source, and keeps citation links between regulations.",
-      },
-      {
-        t: "Where this firm’s past matters are found",
-        d: "Internal matters become vector library files and enter only that client’s own store. A question first retrieves authorized passages, then drafts the answer.",
-      },
-    ],
-    wikiTitle: "Public law: organize it into a catalog that can be followed",
-    wiki: [
-      "Public regulations can become a searchable catalog first. It works like a handbook linked by regulation, article, and topic. Open one article, and related articles, higher-level rules, and the original source are nearby. A lawyer can follow the question to the next basis, without opening page after page.",
-      "Each item in the catalog keeps its effective status, scope, and source address. What the agent may cite is marked clearly. Public regulations can be preloaded or updated on a schedule. After a regulation changes, replace the effective text. The model does not need to be retrained for that update.",
-      "There is no need to connect every public site at the start. Pick a few questions that are asked often and costly to answer wrongly, and organize the related regulations and articles first. The lawyer still confirms the formal wording.",
-    ],
-    ragTitle: "Internal matters: find the material before answering",
-    ragExplain: [
-      "If a lawyer asks how this firm handled a similar dispute, the agent first finds relevant passages in the files it may access, then answers from those materials. Searching first and answering from what was found is RAG.",
-      "When an answer is wrong, the material was often found wrongly. A past matter that should have been retrieved was missed, or an unrelated file was mixed in. After loading, spot-check whether a known matter can be found, and whether an unauthorized account can see it.",
-      "Sometimes the right matter is found and the answer is still wrong. The earlier step may be how the file was split into passages. If the issue, the facts, and the outcome are separated, the system may receive only one sentence and miss what the matter actually shows.",
-      "A simple check is to give one passage to a new colleague. Can that person tell what kind of matter it is, what the dispute was, and how the firm handled it? Matter number, date, practice area, and access scope stay with the passage.",
-    ],
-    agentTitle: "The professional agent: use public rules and firm records together",
-    agentExplain: [
-      "Statute search can answer which rules apply. Matter search can answer how the firm handled it before. Lawyers more often ask a combined question: what should this matter rely on now, has the firm done something similar, and what still needs checking.",
-      "To answer that, the agent gathers both sides. Public regulations provide the rules. The firm’s vector library provides past-matter passages. The two result sets stay separate, then go onto one page with statute sources and matter sources for the lawyer to check.",
-      "If the catalog and the vector library do not have enough material, the agent says nothing was retrieved and lists the scope already searched. Saying that a source is missing is more useful than a complete-looking answer with no basis.",
-      "Contracts, case files, and client records stay in the client’s own environment. The knowledge base is built locally, and a local model handles search, questions, extraction, and reports. The first version can run on the development computer: import materials, local knowledge base, Ollama, questions, and sources.",
-    ],
     buildTitle: "How we help a firm build this agent",
     buildLead:
-      "After opening this page, a firm should see both what it can get and how we help set it up. The build work has four parts.",
+      "Four implementation services cover deployment, public-source integration, internal vector indexing and RAG question answering.",
     toc: [
       { href: "#setup", k: "01", t: "Set up the agent for a legal service firm" },
       { href: "#public", k: "02", t: "Connect public materials for agent search" },
@@ -327,7 +245,7 @@ const COPY = {
       },
       {
         t: "Fix the agent’s duties",
-        d: "Give the agent three jobs: search public regulations, search authorized firm matters, and collect the found material on one page with sources.",
+        d: "Configure search tools, identity and access controls, workflow and output templates. Connect read-only interfaces to existing matter systems as needed, retaining task progress, search scope and citations for resumption.",
       },
       {
         t: "Connect the two material entries",
@@ -335,7 +253,7 @@ const COPY = {
       },
       {
         t: "Deliver a first usable version",
-        d: "Let the firm start with public-regulation search. Internal matters are connected later, after file scope, scan ratio, and access rights are confirmed.",
+        d: "Deliver a running agent, deployment configuration, public search tools, a private document import entry and operating instructions. Pilot a lawyer-selected task, then connect approved internal files.",
       },
     ],
     publicTitle: "2. How to connect external public materials for agent search",
@@ -343,8 +261,8 @@ const COPY = {
       "Public regulations and public materials are first organized into a searchable catalog. The agent searches that catalog and the original source.",
     publicSteps: [
       {
-        t: "Choose the public sources",
-        d: "Start with public sites such as national regulations, plus standard legal terms. Keep the source URL, issuing body, and effective status for each item.",
+        t: "Choose sources and update schedules",
+        d: "Agree on official legislation, public judgments and regulatory sources. Collect through authorized APIs or public documents on a schedule and retain issuer, source URL, publication date and effective status.",
       },
       {
         t: "Collect and clean the text",
@@ -352,11 +270,11 @@ const COPY = {
       },
       {
         t: "Build a catalog that can be followed",
-        d: "Organize by regulation, article, and topic. Keep citation links between pages, so a lawyer can move from one article to related articles and the original text.",
+        d: "Build a wiki-style catalog and full-text index by regulation, article and topic. Record citation, amendment, repeal and hierarchy relationships.",
       },
       {
         t: "Give the catalog to the agent",
-        d: "The agent searches by regulation name, article, and matter keywords, then returns the text, the source, and related pages. When an update is needed, collect the source again and replace the old text.",
+        d: "Expose keyword, article-number and semantic search tools. Synchronize changed documents incrementally, preserve historical versions and select the version applicable to the relevant date.",
       },
     ],
     vectorTitle: "3. How to build vector library files from the firm’s internal matters",
@@ -369,19 +287,19 @@ const COPY = {
       },
       {
         t: "Turn files into usable text",
-        d: "Selectable text is cleaned directly. Scans go through text recognition first. Convert everything to Markdown, and keep the matter number, date, practice area, and source file name.",
+        d: "Load PDF, Word and scanned documents using local OCR when needed. Remove duplicate pages and headers, mask personal data according to firm rules, and retain original locations and access tags.",
       },
       {
         t: "Split passages and attach access rights",
-        d: "Keep the issue, facts, handling, and outcome together. Each passage keeps the matter id, position, and access scope.",
+        d: "Split by legal issue and document structure, keeping facts, conditions, handling, outcome and exceptions together where possible. Retain context links, matter ID, page and access scope.",
       },
       {
         t: "Write the vector library files",
-        d: "A local embedding model turns each passage into a vector. Save the firm’s vector library files together with the original text map. Keep those files in the client environment.",
+        d: "Encode passages using a local embedding model and persist vectors, a keyword index, text, metadata and source locations in the firm environment. Incrementally rebuild changed documents by ID.",
       },
       {
         t: "Spot-check after loading",
-        d: "Search a few known matters. Check that the original text comes back, the source is correct, and an unauthorized account cannot see them.",
+        d: "Measure retrieval recall and precision on lawyer-labeled questions. Check source locations, update and deletion consistency, and access-denial behavior.",
       },
     ],
     ragTitle2: "4. How to support the agent with RAG",
@@ -390,15 +308,15 @@ const COPY = {
     ragSteps: [
       {
         t: "Receive the question",
-        d: "After a lawyer asks a matter question, the agent extracts regulation names, articles, cause of action, and keywords, and checks which internal materials the current account may see.",
+        d: "Identify legal issues, relevant articles and dates, embed the question, and check the user identity, case access and external citation permissions.",
       },
       {
-        t: "Search both sides",
-        d: "Public materials are searched in the regulation catalog for texts currently in force. Internal matters are searched in the firm’s vector library for nearby passages. The two result sets stay separate.",
+        t: "Hybrid retrieval and reranking",
+        d: "Combine keyword and vector retrieval across public sources and authorized internal matters. Rerank candidates by relevance, applicable version and access rights.",
       },
       {
         t: "Give the retrieved passages to the model",
-        d: "Only the passages and sources retrieved for this question go into the answer context. The model drafts from those materials and states which regulation or matter each point comes from.",
+        d: "Assemble the reranked passages, source locations and task instructions into the prompt. A local language model generates a structured response with citations for key claims.",
       },
       {
         t: "Say so when nothing is found",
@@ -472,6 +390,102 @@ const COPY = {
   },
 } as const;
 
+const ARCHITECTURE = {
+  zh: {
+    title: "律所 Agent 的运行架构",
+    intro: "在律所授权的环境中接入现有资料与业务接口，由 Agent 统一组织检索、生成和核验。",
+    sources: [
+      { title: "外部公开知识", detail: "法规 · 公开裁判文书 · 监管文件" },
+      { title: "律所已有系统", detail: "案卷 · 合同 · 客户档案 · 业务记录" },
+    ],
+    layers: [
+      { title: "授权与数据接入", detail: "核验身份、访问权限、资料版本及引用范围" },
+      { title: "私有知识库", detail: "公开法规目录 + 本所关键词索引与向量库" },
+      { title: "Agent 组织执行", detail: "任务编排 · 混合检索 · 重排 · 本地模型生成 · 任务恢复" },
+      { title: "核验后交付", detail: "结论与依据 · 原文引用 · 缺失资料 · 律师审核" },
+    ],
+    pipelines: [
+      { title: "离线入库", note: "首次导入及资料变更时执行", steps: ["文档加载", "清洗脱敏", "结构化切分", "向量化", "写入本地索引"] },
+      { title: "在线问答", note: "每次律师提问时执行", steps: ["问题向量化", "混合检索召回", "候选重排", "组装提示词", "生成带出处的答案"] },
+    ],
+    exampleTitle: "一次典型的律所问答",
+    question: "这类合同争议有哪些公开法律依据？本所过去如何处理？还需要核对哪些事实？",
+    example: "Agent 先检索适用时间的公开法规，再查授权范围内的旧案，将相关条文、案例争点及处理结果汇总。答复逐条附原文链接或案卷页码，列出缺失的事实或材料，供承办律师审核。",
+  },
+  en: {
+    title: "Law-firm agent architecture",
+    intro: "Connect existing sources and business interfaces inside the firm's authorized environment. The agent orchestrates retrieval, generation and verification.",
+    sources: [
+      { title: "Public legal knowledge", detail: "Legislation · published judgments · regulatory documents" },
+      { title: "Existing firm systems", detail: "Matter files · contracts · client files · business records" },
+    ],
+    layers: [
+      { title: "Authorization and connection", detail: "Verify identity, permissions, document versions and citation scope" },
+      { title: "Private knowledge base", detail: "Public legal catalog + internal keyword and vector indexes" },
+      { title: "Agent orchestration", detail: "Workflow · hybrid retrieval · reranking · local generation · task resumption" },
+      { title: "Verified delivery", detail: "Findings and evidence · citations · missing materials · lawyer review" },
+    ],
+    pipelines: [
+      { title: "Offline indexing", note: "Initial import and incremental updates", steps: ["Load documents", "Clean and redact", "Structure-aware chunks", "Embed", "Persist local indexes"] },
+      { title: "Online question answering", note: "For each lawyer's question", steps: ["Embed question", "Hybrid retrieval", "Rerank candidates", "Assemble prompt", "Generate cited answer"] },
+    ],
+    exampleTitle: "A typical law-firm question",
+    question: "What public legal sources relate to this contract dispute, how has the firm handled similar matters, and what facts still need checking?",
+    example: "The agent retrieves public rules applicable to the relevant date and authorized past matters, then summarizes the articles, issues and outcomes. Each finding links to its source or case-file page and flags missing facts or materials for lawyer review.",
+  },
+} as const;
+
+function Architecture({ english }: { english: boolean }) {
+  const a = english ? ARCHITECTURE.en : ARCHITECTURE.zh;
+  return (
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 space-y-6">
+      <div>
+        <h2 className="text-2xl font-bold text-ink-900">{a.title}</h2>
+        <p className="mt-2 text-sm text-slate-600 leading-relaxed">{a.intro}</p>
+      </div>
+      <div className="rounded-2xl bg-slate-50 p-4 sm:p-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl mx-auto">
+          {a.sources.map((node) => (
+            <div key={node.title} className="rounded-xl border border-teal-700 bg-white p-4 text-center">
+              <h3 className="font-semibold text-teal-900">{node.title}</h3>
+              <p className="mt-1 text-sm text-slate-600">{node.detail}</p>
+            </div>
+          ))}
+        </div>
+        {a.layers.map((node, index) => (
+          <div key={node.title} className="max-w-2xl mx-auto">
+            <div aria-hidden="true" className="text-center text-2xl font-bold text-teal-700 leading-8">↓</div>
+            <div className={index === 2 ? "rounded-xl bg-teal-800 text-white p-4 text-center" : "rounded-xl border border-teal-700 bg-white p-4 text-center"}>
+              <h3 className="font-bold">{node.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed">{node.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="space-y-4">
+        {a.pipelines.map((pipeline) => (
+          <div key={pipeline.title} className="rounded-xl border border-slate-200 p-4">
+            <h3 className="font-bold text-ink-900">{pipeline.title}</h3>
+            <p className="mt-1 mb-3 text-xs text-slate-500">{pipeline.note}</p>
+            <ol className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+              {pipeline.steps.map((step, index) => (
+                <li key={step} className="rounded-lg bg-teal-50 px-3 py-3 text-sm text-teal-900 font-medium flex items-center gap-2">
+                  <span className="text-xs text-teal-700">{index + 1}</span>{step}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+      <div className="rounded-xl bg-slate-100 p-5">
+        <h3 className="font-bold text-ink-900">{a.exampleTitle}</h3>
+        <p className="mt-3 font-medium text-teal-900">“{a.question}”</p>
+        <p className="mt-3 text-sm text-slate-600 leading-relaxed">{a.example}</p>
+      </div>
+    </section>
+  );
+}
+
 function StepList({
   steps,
 }: {
@@ -534,11 +548,6 @@ export default function LegalAgentPreviewPage() {
           </p>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
-          <h2 className="text-xl font-bold text-ink-900">{t.problemTitle}</h2>
-          <Prose paragraphs={t.problem} />
-        </section>
-
         <section>
           <h2 className="text-xl font-bold text-ink-900">{t.offerTitle}</h2>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">{t.offerLead}</p>
@@ -557,36 +566,6 @@ export default function LegalAgentPreviewPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-ink-900">{t.threeTitle}</h2>
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
-            {t.threes.map((item) => (
-              <article
-                key={item.t}
-                className="bg-white rounded-2xl border border-slate-200 p-5"
-              >
-                <h3 className="font-semibold text-ink-900">{item.t}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.d}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
-          <h2 className="text-xl font-bold text-ink-900">{t.wikiTitle}</h2>
-          <Prose paragraphs={t.wiki} />
-        </section>
-
-        <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
-          <h2 className="text-xl font-bold text-ink-900">{t.ragTitle}</h2>
-          <Prose paragraphs={t.ragExplain} />
-        </section>
-
-        <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
-          <h2 className="text-xl font-bold text-ink-900">{t.agentTitle}</h2>
-          <Prose paragraphs={t.agentExplain} />
-        </section>
-
-        <section>
           <h2 className="text-xl font-bold text-ink-900">{t.buildTitle}</h2>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">{t.buildLead}</p>
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -602,6 +581,8 @@ export default function LegalAgentPreviewPage() {
             ))}
           </div>
         </section>
+
+        <Architecture english={lang === "en"} />
 
         <section
           id="setup"
