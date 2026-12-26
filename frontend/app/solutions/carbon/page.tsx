@@ -94,7 +94,7 @@ export default function CarbonSolutionPage() {
         <section className="bg-emerald-950 text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="max-w-2xl">
             <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-300">
-              VERTICAL 02 · ACI-CARBON · CLOSED-LOOP ENGINE
+              VERTICAL 03 · ACI-CARBON · CLOSED-LOOP ENGINE
             </span>
             <h1 className="text-2xl sm:text-3xl font-bold mt-1.5">
               {isEn

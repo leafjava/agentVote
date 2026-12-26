@@ -217,6 +217,12 @@ export function PortalFooter() {
               {lang === "en" ? "Investment Appraisal" : "投融资分析"}
             </Link>
             <Link
+              href={localizePath("/solutions/legal")}
+              className="hover:text-ink-900"
+            >
+              {lang === "en" ? "Legal Service" : "法律服务"}
+            </Link>
+            <Link
               href={localizePath("/solutions/carbon")}
               className="hover:text-ink-900"
             >

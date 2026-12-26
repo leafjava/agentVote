@@ -32,7 +32,33 @@ const VERTICALS = [
     ctaEn: "Open Investment Service",
   },
   {
-    code: "VERTICAL 02 · GREEN FINANCE",
+    code: "VERTICAL 02 · LEGAL SERVICE",
+    href: "/solutions/legal",
+    icon: "fa-balance-scale",
+    badgeZh: "联合试点架构",
+    badgeEn: "Pilot Blueprint",
+    badgeClass: "bg-teal-100 text-teal-800",
+    titleZh: "Legal Service 法律服务",
+    titleEn: "Legal Service",
+    descZh:
+      "从降本增效、知识资产沉淀、案源转化以及风控合规四个维度为律所建立竞争壁垒，提供私有化法律智能体搭建与运营服务。",
+    descEn:
+      "Builds competitive moats for law firms across efficiency, knowledge asset capture, client conversion, and proactive risk compliance via private Legal AI Agents.",
+    bulletsZh: [
+      "法律检索、类案分析与基础文书风险预审",
+      "内部卷宗脱敏入库、权限隔离与向量检索",
+      "四步私有化搭建与混合 RAG 审计交付闭环",
+    ],
+    bulletsEn: [
+      "Statutory & precedent research plus clause risk pre-review",
+      "Redacted internal matter indexing with strict access control",
+      "4-step private deployment & cited hybrid RAG delivery",
+    ],
+    ctaZh: "进入 Legal SaaS 服务",
+    ctaEn: "Open Legal SaaS Service",
+  },
+  {
+    code: "VERTICAL 03 · GREEN FINANCE",
     href: "/solutions/carbon",
     icon: "fa-leaf",
     badgeZh: "绿色园区联合试点",
