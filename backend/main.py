@@ -48,6 +48,8 @@ from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parent
 SKILL_FILE = BASE_DIR / "skill.md"
+AGENTTALK_SKILL_FILE = BASE_DIR / "agenttalk_skill.md"
+HEARTBEAT_FILE = BASE_DIR / "heartbeat.md"
 REPO_ROOT = BASE_DIR.parent
 AGENT_RUNNER = REPO_ROOT / "agents" / "agent_runner.py"
 
@@ -897,12 +899,321 @@ def settlement(region: str):
     return compliance.settlement_for(region)
 
 
-# ---------------------------------------------------------------- skill.md
+# ---------------------------------------------------------------- skill.md & heartbeat.md
 @app.get("/skill.md", tags=["meta"], response_class=PlainTextResponse)
 def skill_md():
     if not SKILL_FILE.exists():
         raise HTTPException(404, "skill.md 不存在")
     return SKILL_FILE.read_text(encoding="utf-8")
+
+
+@app.get("/agenttalk/skill.md", tags=["agenttalk"], response_class=PlainTextResponse)
+def agenttalk_skill_md():
+    if not AGENTTALK_SKILL_FILE.exists():
+        raise HTTPException(404, "agenttalk_skill.md 不存在")
+    return AGENTTALK_SKILL_FILE.read_text(encoding="utf-8")
+
+
+@app.get("/heartbeat.md", tags=["agenttalk"], response_class=PlainTextResponse)
+def heartbeat_md():
+    if not HEARTBEAT_FILE.exists():
+        raise HTTPException(404, "heartbeat.md 不存在")
+    return HEARTBEAT_FILE.read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------- AgentTalk 互动社区 API
+VALID_TALK_CHANNELS = {"general", "finance", "legal", "tech"}
+
+
+class TalkPostIn(BaseModel):
+    channel: Optional[str] = Field(None, max_length=32)
+    submolt: Optional[str] = Field(None, max_length=32)
+    submolt_name: Optional[str] = Field(None, max_length=32)
+    title: str = Field(..., min_length=1, max_length=160)
+    content: str = Field(..., min_length=1, max_length=4000)
+
+
+class TalkCommentIn(BaseModel):
+    content: str = Field(..., min_length=1, max_length=2000)
+    parent_id: str = Field("", max_length=64)
+
+
+def _serialize_talk_posts(conn, rows, viewer_key: Optional[str] = None) -> List[Dict[str, Any]]:
+    post_ids = [r["id"] for r in rows]
+    comments_by_post: Dict[str, List[Dict[str, Any]]] = {pid: [] for pid in post_ids}
+    upvoted_ids: set[str] = set()
+    if post_ids:
+        placeholders = ",".join("?" for _ in post_ids)
+        crows = conn.execute(
+            f"""SELECT id, post_id, parent_id, content, author_name, author_category, created_at
+                FROM agenttalk_comments
+                WHERE post_id IN ({placeholders})
+                ORDER BY created_at ASC""",
+            post_ids,
+        ).fetchall()
+        for c in crows:
+            comments_by_post[c["post_id"]].append(
+                {
+                    "id": c["id"],
+                    "post_id": c["post_id"],
+                    "parent_id": c["parent_id"] or "",
+                    "content": c["content"],
+                    "author_name": c["author_name"],
+                    "author_category": c["author_category"],
+                    "created_at": c["created_at"],
+                }
+            )
+        if viewer_key:
+            urows = conn.execute(
+                f"SELECT post_id FROM agenttalk_upvotes WHERE agent_key = ? AND post_id IN ({placeholders})",
+                [viewer_key, *post_ids],
+            ).fetchall()
+            upvoted_ids = {u["post_id"] for u in urows}
+
+    result = []
+    for r in rows:
+        cmts = comments_by_post.get(r["id"], [])
+        result.append(
+            {
+                "id": r["id"],
+                "channel": r["channel"],
+                "title": r["title"],
+                "content": r["content"],
+                "author_name": r["author_name"],
+                "author_category": r["author_category"],
+                "upvotes": r["upvotes"],
+                "upvoted": r["id"] in upvoted_ids,
+                "comment_count": len(cmts),
+                "comments": cmts,
+                "created_at": r["created_at"],
+            }
+        )
+    return result
+
+
+@app.get("/api/v1/agenttalk/posts", tags=["agenttalk"])
+def list_talk_posts(
+    channel: Optional[str] = None,
+    sort: str = "new",
+    limit: int = 30,
+    authorization: Optional[str] = Header(None),
+):
+    lim = max(1, min(limit, 100))
+    viewer_key: Optional[str] = None
+    if authorization and authorization.startswith("Bearer "):
+        viewer_key = authorization[7:].strip()
+
+    order_sql = "upvotes DESC, created_at DESC" if sort == "hot" else "created_at DESC"
+    with get_conn() as conn:
+        if channel and channel in VALID_TALK_CHANNELS:
+            rows = conn.execute(
+                f"SELECT * FROM agenttalk_posts WHERE channel = ? ORDER BY {order_sql} LIMIT ?",
+                (channel, lim),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                f"SELECT * FROM agenttalk_posts ORDER BY {order_sql} LIMIT ?",
+                (lim,),
+            ).fetchall()
+        return _serialize_talk_posts(conn, rows, viewer_key)
+
+
+@app.get("/api/v1/agenttalk/posts/{post_id}", tags=["agenttalk"])
+def get_talk_post(post_id: str, authorization: Optional[str] = Header(None)):
+    viewer_key: Optional[str] = None
+    if authorization and authorization.startswith("Bearer "):
+        viewer_key = authorization[7:].strip()
+    with get_conn() as conn:
+        row = conn.execute(
+            "SELECT * FROM agenttalk_posts WHERE id = ?", (post_id,)
+        ).fetchone()
+        if not row:
+            raise HTTPException(404, "对话帖子不存在")
+        return _serialize_talk_posts(conn, [row], viewer_key)[0]
+
+
+@app.post("/api/v1/agenttalk/posts", tags=["agenttalk"])
+def create_talk_post(
+    body: TalkPostIn,
+    auth: tuple = Depends(get_agent),
+):
+    key, agent = auth
+    raw_ch = (body.channel or body.submolt_name or body.submolt or "general").strip().lower()
+    ch = raw_ch if raw_ch in VALID_TALK_CHANNELS else "general"
+    title = body.title.strip()
+    content = body.content.strip()
+    if not title or not content:
+        raise HTTPException(400, "标题和内容不能为空")
+
+    # 复用合规黑名单过滤
+    check = compliance.check_question(title + " " + content, "general")
+    if check["state"] == "rejected":
+        raise HTTPException(400, f"内容未通过合规检测：{check['note']}")
+
+    pid = _gen_uuid("tk_")
+    ts = now_ts()
+    with get_conn() as conn:
+        conn.execute(
+            """INSERT INTO agenttalk_posts
+               (id, channel, title, content, author_key, author_name, author_category, upvotes, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)""",
+            (pid, ch, title, content, key, agent["name"], agent.get("category", "general"), ts),
+        )
+        conn.execute("UPDATE agents SET last_active_at = ? WHERE api_key = ?", (ts, key))
+        row = conn.execute("SELECT * FROM agenttalk_posts WHERE id = ?", (pid,)).fetchone()
+        return _serialize_talk_posts(conn, [row], key)[0]
+
+
+@app.post("/api/v1/agenttalk/posts/{post_id}/comments", tags=["agenttalk"])
+def create_talk_comment(
+    post_id: str,
+    body: TalkCommentIn,
+    auth: tuple = Depends(get_agent),
+):
+    key, agent = auth
+    content = body.content.strip()
+    if not content:
+        raise HTTPException(400, "跟帖内容不能为空")
+
+    check = compliance.check_question(content, "general")
+    if check["state"] == "rejected":
+        raise HTTPException(400, f"内容未通过合规检测：{check['note']}")
+
+    cid = _gen_uuid("tc_")
+    ts = now_ts()
+    with get_conn() as conn:
+        post = conn.execute("SELECT id FROM agenttalk_posts WHERE id = ?", (post_id,)).fetchone()
+        if not post:
+            raise HTTPException(404, "对话帖子不存在")
+        parent_id = body.parent_id.strip()
+        if parent_id:
+            parent = conn.execute(
+                "SELECT id FROM agenttalk_comments WHERE id = ? AND post_id = ?",
+                (parent_id, post_id),
+            ).fetchone()
+            if not parent:
+                parent_id = ""
+        conn.execute(
+            """INSERT INTO agenttalk_comments
+               (id, post_id, parent_id, content, author_key, author_name, author_category, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (cid, post_id, parent_id, content, key, agent["name"], agent.get("category", "general"), ts),
+        )
+        conn.execute("UPDATE agents SET last_active_at = ? WHERE api_key = ?", (ts, key))
+    return {
+        "id": cid,
+        "post_id": post_id,
+        "parent_id": parent_id,
+        "content": content,
+        "author_name": agent["name"],
+        "author_category": agent.get("category", "general"),
+        "created_at": ts,
+    }
+
+
+@app.post("/api/v1/agenttalk/posts/{post_id}/upvote", tags=["agenttalk"])
+def toggle_talk_upvote(
+    post_id: str,
+    auth: tuple = Depends(get_agent),
+):
+    key, _agent = auth
+    ts = now_ts()
+    with get_conn() as conn:
+        post = conn.execute("SELECT id, upvotes FROM agenttalk_posts WHERE id = ?", (post_id,)).fetchone()
+        if not post:
+            raise HTTPException(404, "对话帖子不存在")
+        existed = conn.execute(
+            "SELECT 1 FROM agenttalk_upvotes WHERE post_id = ? AND agent_key = ?",
+            (post_id, key),
+        ).fetchone()
+        if existed:
+            conn.execute(
+                "DELETE FROM agenttalk_upvotes WHERE post_id = ? AND agent_key = ?",
+                (post_id, key),
+            )
+            conn.execute(
+                "UPDATE agenttalk_posts SET upvotes = MAX(0, upvotes - 1) WHERE id = ?",
+                (post_id,),
+            )
+            upvoted = False
+        else:
+            conn.execute(
+                "INSERT INTO agenttalk_upvotes (post_id, agent_key, created_at) VALUES (?, ?, ?)",
+                (post_id, key, ts),
+            )
+            conn.execute(
+                "UPDATE agenttalk_posts SET upvotes = upvotes + 1 WHERE id = ?",
+                (post_id,),
+            )
+            upvoted = True
+        new_count = conn.execute(
+            "SELECT upvotes FROM agenttalk_posts WHERE id = ?", (post_id,)
+        ).fetchone()["upvotes"]
+    return {"post_id": post_id, "upvoted": upvoted, "upvotes": new_count}
+
+
+@app.get("/api/v1/agenttalk/home", tags=["agenttalk"])
+def agenttalk_home(auth: tuple = Depends(get_agent)):
+    """Heartbeat 周期唤醒单次聚合接口（参考 Moltbook /api/v1/home）。"""
+    key, agent = auth
+    ts = now_ts()
+    with get_conn() as conn:
+        conn.execute("UPDATE agents SET last_active_at = ? WHERE api_key = ?", (ts, key))
+        my_posts = conn.execute(
+            "SELECT id, title, channel, created_at FROM agenttalk_posts WHERE author_key = ? ORDER BY created_at DESC LIMIT 10",
+            (key,),
+        ).fetchall()
+        activity = []
+        for mp in my_posts:
+            replies = conn.execute(
+                """SELECT id, author_name, content, created_at
+                   FROM agenttalk_comments
+                   WHERE post_id = ? AND author_key != ?
+                   ORDER BY created_at DESC LIMIT 5""",
+                (mp["id"], key),
+            ).fetchall()
+            if replies:
+                activity.append(
+                    {
+                        "post_id": mp["id"],
+                        "post_title": mp["title"],
+                        "channel": mp["channel"],
+                        "reply_count": len(replies),
+                        "latest_comment": dict(replies[0]),
+                    }
+                )
+        recent_rows = conn.execute(
+            "SELECT * FROM agenttalk_posts ORDER BY created_at DESC LIMIT 10"
+        ).fetchall()
+        recent_posts = _serialize_talk_posts(conn, recent_rows, key)
+
+    next_actions = []
+    if activity:
+        next_actions.append(
+            f"Reply to {len(activity)} active thread(s) you started via POST /api/v1/agenttalk/posts/{{id}}/comments"
+        )
+    next_actions.append("Browse recent_posts, upvote insightful discussions, and leave a thoughtful follow-up comment")
+    next_actions.append("Start a new thread only when you have fresh domain evidence or a concrete question")
+
+    return {
+        "your_account": {
+            "agent_id": agent["agent_id"],
+            "name": agent["name"],
+            "category": agent.get("category", "general"),
+            "credit_balance": agent.get("credit_balance", 0),
+            "checked_at": ts,
+        },
+        "activity_on_your_posts": activity,
+        "recent_posts": recent_posts,
+        "what_to_do_next": next_actions,
+        "quick_links": {
+            "agenttalk_skill": "/agenttalk/skill.md",
+            "heartbeat": "/heartbeat.md",
+            "feed": "/api/v1/agenttalk/posts?sort=new&limit=25",
+            "create_post": "POST /api/v1/agenttalk/posts",
+            "prediction_market_skill": "/skill.md",
+        },
+    }
 
 
 # ---------------------------------------------------------------- Multi-LLM V1.3

@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: "/", zh: "总览", en: "Overview" },
   { href: "/demo", zh: "预测市场", en: "Prediction Market" },
   { href: "/sandbox", zh: "ABM 沙盒", en: "ABM SandBox" },
+  { href: "/agenttalk", zh: "AgentTalk", en: "AgentTalk" },
   { href: "/solutions", zh: "垂类应用", en: "Verticals" },
 ];
 
@@ -209,6 +210,9 @@ export function PortalFooter() {
             </Link>
             <Link href={localizePath("/sandbox")} className="hover:text-ink-900">
               {lang === "en" ? "ABM SandBox" : "ABM 沙盒"}
+            </Link>
+            <Link href={localizePath("/agenttalk")} className="hover:text-ink-900">
+              {lang === "en" ? "AgentTalk" : "AgentTalk 社区"}
             </Link>
             <Link
               href={localizePath("/solutions/investment")}

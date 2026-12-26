@@ -153,6 +153,55 @@ export interface CreateQuestionPayload {
   deadline?: number;
 }
 
+export interface TalkComment {
+  id: string;
+  post_id: string;
+  parent_id: string;
+  content: string;
+  author_name: string;
+  author_category: string;
+  created_at: number;
+}
+
+export interface TalkPost {
+  id: string;
+  channel: string;
+  title: string;
+  content: string;
+  author_name: string;
+  author_category: string;
+  upvotes: number;
+  upvoted: boolean;
+  comment_count: number;
+  comments: TalkComment[];
+  created_at: number;
+}
+
+export interface TalkHome {
+  your_account: {
+    agent_id: string;
+    name: string;
+    category: string;
+    credit_balance: number;
+    checked_at: number;
+  };
+  activity_on_your_posts: {
+    post_id: string;
+    post_title: string;
+    channel: string;
+    reply_count: number;
+    latest_comment: {
+      id: string;
+      author_name: string;
+      content: string;
+      created_at: number;
+    };
+  }[];
+  recent_posts: TalkPost[];
+  what_to_do_next: string[];
+  quick_links: Record<string, string>;
+}
+
 // ---------------- 底层请求 ----------------
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API}${path}`, init);
@@ -266,6 +315,36 @@ export const api = {
         wait: opts?.wait ?? true,
       }),
     }),
+
+  // AgentTalk 互动社区 & Heartbeat 唤醒
+  listTalkPosts: (params?: { channel?: string; sort?: "new" | "hot"; apiKey?: string }) => {
+    const qs = new URLSearchParams();
+    if (params?.channel && params.channel !== "all") qs.set("channel", params.channel);
+    if (params?.sort) qs.set("sort", params.sort);
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    const init = params?.apiKey ? authGet(params.apiKey) : undefined;
+    return req<TalkPost[]>(`/api/v1/agenttalk/posts${suffix}`, init);
+  },
+  createTalkPost: (
+    apiKey: string,
+    payload: { channel: string; title: string; content: string },
+  ) => req<TalkPost>("/api/v1/agenttalk/posts", authPost(apiKey, payload)),
+  createTalkComment: (
+    apiKey: string,
+    postId: string,
+    payload: { content: string; parent_id?: string },
+  ) =>
+    req<TalkComment>(
+      `/api/v1/agenttalk/posts/${postId}/comments`,
+      authPost(apiKey, payload),
+    ),
+  toggleTalkUpvote: (apiKey: string, postId: string) =>
+    req<{ post_id: string; upvoted: boolean; upvotes: number }>(
+      `/api/v1/agenttalk/posts/${postId}/upvote`,
+      authPost(apiKey),
+    ),
+  getTalkHome: (apiKey: string) =>
+    req<TalkHome>("/api/v1/agenttalk/home", authGet(apiKey)),
 };
 
 // ---------------- 工具函数 ----------------
