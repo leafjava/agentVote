@@ -19,23 +19,23 @@ interface BuildCard {
 const CAPABILITIES = [
   {
     k: "01",
+    icon: "fa-filter",
+    titleZh: "案件筛选与前置接待",
+    titleEn: "Case Triage & Client Intake",
+    descZh:
+      "对接客户基础咨询，判断案件类型和复杂程度，过滤无效咨询，专注实际需求优质案源",
+    descEn:
+      "Handles initial client inquiries, assesses case type and complexity, filters out unqualified requests, and focuses lawyers on high-value matters.",
+  },
+  {
+    k: "02",
     icon: "fa-search",
     titleZh: "法律检索与案例分析",
     titleEn: "Legal Research & Case Analysis",
     descZh:
-      "法规与判例检索，智能体理解并输出类案分析报告，且每条结论可溯源至原始文件。",
+      "法规与判例检索，智能体理解并输出类案分析报告，且每条结论可溯源至原始文件",
     descEn:
       "Retrieves statutes and precedents, synthesizes similar-case analysis reports, and traces every conclusion back to primary source files.",
-  },
-  {
-    k: "02",
-    icon: "fa-file-text-o",
-    titleZh: "预审及基础文书起草",
-    titleEn: "Pre-Review & Base Document Drafting",
-    descZh:
-      "进行案件文书起草，标注高风险及缺失条款及与现行法规冲突处，并附修改建议和参考法条。",
-    descEn:
-      "Drafts baseline legal documents, flags high-risk, missing, or conflicting clauses against current statutes, and attaches revision suggestions with legal citations.",
   },
   {
     k: "03",
@@ -43,19 +43,19 @@ const CAPABILITIES = [
     titleZh: "知识沉淀与经验复用",
     titleEn: "Knowledge Capture & Experience Reuse",
     descZh:
-      "脱敏清洗聊天、会议、邮件等记录及合同条款，存入知识库，复用经验及专业逻辑，提升效率及精准度。",
+      "脱敏清洗聊天、会议、邮件等记录及合同条款，存入知识库，复用经验及专业逻辑，提升效率及精准度",
     descEn:
       "Redacts and cleans chats, meetings, emails, and contract clauses into a private knowledge base to reuse firm expertise and legal reasoning with higher precision.",
   },
   {
     k: "04",
-    icon: "fa-filter",
-    titleZh: "案件筛选与前置接待",
-    titleEn: "Case Triage & Client Intake",
+    icon: "fa-file-text-o",
+    titleZh: "预审及基础文书起草",
+    titleEn: "Pre-Review & Base Document Drafting",
     descZh:
-      "对接客户基础咨询，判断案件类型和复杂程度，过滤无效咨询，专注实际需求优质案源。",
+      "进行案件文书起草，标注高风险及缺失条款及与现行法规冲突处，并附修改建议和参考法条",
     descEn:
-      "Handles initial client inquiries, assesses case type and complexity, filters out unqualified requests, and focuses lawyers on high-value matters.",
+      "Drafts baseline legal documents, flags high-risk, missing, or conflicting clauses against current statutes, and attaches revision suggestions with legal citations.",
   },
 ];
 
@@ -477,23 +477,25 @@ export default function LegalSolutionPage() {
           </div>
         </section>
 
-        {/* 专业 Agent 智能体（四维核心能力） */}
+        {/* 专业 Agent 智能体法律服务（四列核心能力，严格按 PPT 批注顺序） */}
         <section className="space-y-4">
           <div>
             <p className="text-xs uppercase tracking-widest text-slate-400 mb-1">
               {isEn ? "Core Capabilities" : "核心能力矩阵"}
             </p>
             <h2 className="text-2xl font-bold text-ink-900">
-              {isEn ? "Specialized Legal AI Agents" : "专业 Agent 智能体"}
+              {isEn
+                ? "Specialized Legal AI Agent Services"
+                : "专业 Agent 智能体法律服务"}
             </h2>
             <p className="mt-2 text-sm text-slate-600 max-w-4xl leading-relaxed">
               {isEn
-                ? "Legal AI Agents reshape legal services across research, drafting, due diligence, client consultation, and knowledge management—freeing lawyers from repetitive work to focus on judgment and client advocacy."
-                : "法律服务智能体应用正在从检索、文书、尽调、咨询和知识管理几个层面重塑律师服务，协助律师从重复性事务中解放并聚焦专业判断和服务。"}
+                ? "Agentic AI applications are reshaping legal services across research, drafting, due diligence, client consultation, and knowledge management—freeing lawyers from repetitive tasks to focus on professional judgment and service."
+                : "智能体应用正在从检索、文书、尽调、咨询和知识管理几个层面重塑律师服务，协助律师从重复性事务中解放并聚焦专业判断和服务"}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CAPABILITIES.map((cap) => (
               <article
                 key={cap.k}
