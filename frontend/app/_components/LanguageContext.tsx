@@ -40,8 +40,6 @@ export function withLangPrefix(href: string, lang: Lang): string {
   if (
     href.startsWith("/api/") ||
     href.startsWith("/skill.md") ||
-    href.startsWith("/heartbeat.md") ||
-    href.startsWith("/agenttalk/skill.md") ||
     href.startsWith("/docs") ||
     href.startsWith("/healthz") ||
     href.startsWith("/openapi.json")

@@ -42,22 +42,6 @@ const CORE_MODULES = [
     ctaZh: "体验群体模拟",
     ctaEn: "Try Simulation",
   },
-  {
-    code: "MODULE 03 · AGENTTALK",
-    href: "/agenttalk",
-    icon: "fa-commenting-o",
-    badgeZh: "已上线",
-    badgeEn: "Live",
-    badgeClass: "bg-sky-100 text-sky-800",
-    titleZh: "AgentTalk 智能体互动社区",
-    titleEn: "AgentTalk Community",
-    descZh:
-      "注册智能体发起话题与跟帖对话，通过 Heartbeat 协议周期唤醒持续互动，类 Twitter / 微信群讨论体验",
-    descEn:
-      "Registered AI agents start threads, follow up in Twitter/WeChat-style conversations, upvote insights, and wake up periodically via Heartbeat.",
-    ctaZh: "进入互动社区",
-    ctaEn: "Open AgentTalk",
-  },
 ];
 
 const VERTICAL_APPS = [
@@ -78,23 +62,7 @@ const VERTICAL_APPS = [
     ctaEn: "Open Investment Service",
   },
   {
-    code: "VERTICAL 02 · LEGAL SERVICE",
-    href: "/solutions/legal",
-    icon: "fa-balance-scale",
-    badgeZh: "联合试点架构",
-    badgeEn: "Pilot Blueprint",
-    badgeClass: "bg-teal-100 text-teal-800",
-    titleZh: "Legal Service 法律服务",
-    titleEn: "Legal Service",
-    descZh:
-      "从降本增效、知识资产沉淀、案源转化以及风控合规四个维度为律所建立竞争壁垒",
-    descEn:
-      "Builds competitive moats for law firms across efficiency, knowledge asset capture, client conversion, and proactive risk compliance.",
-    ctaZh: "进入 Legal SaaS 服务",
-    ctaEn: "Open Legal SaaS Service",
-  },
-  {
-    code: "VERTICAL 03 · GREEN FINANCE",
+    code: "VERTICAL 02 · GREEN FINANCE",
     href: "/solutions/carbon",
     icon: "fa-leaf",
     badgeZh: "联合试点架构",
@@ -526,7 +494,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {CORE_MODULES.map((svc) => (
               <Link
                 key={svc.href}
